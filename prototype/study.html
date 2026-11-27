@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery Burden Assistant — Study Session</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .screen { max-width: 860px; margin: 0 auto; padding: 26px 22px 60px; }
+  .screen[hidden] { display: none !important; }
+  .card { background: var(--surface); border: 1px solid var(--line);
+          border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; }
+  .card h2 { margin-top: 0; font-size: 16px; }
+  .card p, .card li { color: var(--muted); font-size: 13.5px; }
+  .card strong { color: var(--text); }
+  .likert { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .likert input { position: absolute; opacity: 0; width: 0; }
+  .likert label { border: 1px solid var(--line); background: var(--surface-2);
+                  border-radius: 7px; padding: 8px 13px; cursor: pointer;
+                  font-size: 13px; min-width: 40px; text-align: center; }
+  .likert input:checked + label { border-color: var(--accent);
+                                  background: var(--accent); color: #fff; }
+  .anchors { display: flex; justify-content: space-between;
+             font-size: 11px; color: var(--muted); max-width: 420px; }
+  .q { margin: 20px 0; }
+  .q > .qlabel { font-size: 14px; font-weight: 600; display: block; margin-bottom: 4px; }
+  .primary { background: var(--accent); border-color: var(--accent);
+             color: #fff; padding: 10px 20px; font-size: 14px; }
+  .primary:disabled { opacity: .45; cursor: not-allowed; }
+  .progress { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  input[type=text], input[type=number] {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 7px; padding: 8px 10px; font-size: 13px; font-family: inherit; }
+  .rank-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .rank-row select { min-width: 120px; }
+  ol.steps li { margin-bottom: 5px; }
+  .study-stage { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 16px; }
+  @media (max-width: 980px) { .study-stage { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Study session</h1>
+    <p class="sub">Forecast-triggered assistance in industrial assembly — replay evaluation</p>
+  </div>
+  <div class="controls"><span class="pill" id="phase-pill">consent</span></div>
+</header>
+
+<!-- ------------------------------------------------------------- consent -->
+<section class="screen" id="screen-consent">
+  <div class="card">
+    <h2>Information and consent</h2>
+    <p><strong>What this is.</strong> You will watch short video clips of a person
+      assembling and disassembling an angle grinder. Alongside some clips, an
+      on-screen assistant may display a hint or a piece of guidance. You will rate
+      each of those moments.</p>
+    <p><strong>What we record.</strong> Only your ratings, the condition order you
+      were shown, and timing of your responses. We do <em>not</em> record video,
+      audio, eye movements, or any identifying information. You are identified
+      only by a participant code assigned below.</p>
+    <p><strong>Duration.</strong> About 20–30 minutes.</p>
+    <p><strong>Risks and benefits.</strong> There are no anticipated risks beyond
+      those of ordinary computer use. There is no direct benefit to you.</p>
+    <p><strong>Voluntary participation.</strong> Participation is voluntary. You
+      may stop at any time, for any reason, without penalty, by closing this page.
+      Nothing is submitted until you finish and export your responses.</p>
+    <p><strong>Data handling.</strong> Responses stay in your browser until you
+      export them at the end and hand the file to the researcher. Anonymous
+      responses may be reported in aggregate in a course report.</p>
+    <p><strong>Clip source.</strong> Clips come from the IMPACT v1.1 dataset
+      (Wen et al., 2026), used under CC BY-NC-SA 4.0 for non-commercial academic
+      work.</p>
+
+    <div class="q">
+      <label class="qlabel" for="pid">Participant code (assigned by the researcher)</label>
+      <input type="text" id="pid" placeholder="e.g. S07" autocomplete="off">
+    </div>
+    <div class="q">
+      <label><input type="checkbox" id="consent-box"> I have read the above, I am
+        18 or older, and I agree to take part.</label>
+    </div>
+    <button class="primary" id="btn-consent" disabled>Begin</button>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------ practice -->
+<section class="screen" id="screen-practice" hidden>
+  <div class="card">
+    <h2>Practice</h2>
+    <p>First a single practice clip so the interface is familiar. Practice ratings
+      are not analysed.</p>
+    <ol class="steps">
+      <li>The clip plays on the left.</li>
+      <li>The panel on the right shows what the assistant is doing, if anything.</li>
+      <li>After the clip, rate the moment the assistant acted (or should have).</li>
+    </ol>
+    <button class="primary" id="btn-practice">Start practice</button>
+  </div>
+</section>
+
+<!-- --------------------------------------------------------------- block -->
+<section class="screen" id="screen-block" hidden>
+  <p class="progress" id="progress"></p>
+  <div class="study-stage">
+    <div>
+      <div class="video-wrap">
+        <video id="video" preload="auto" playsinline></video>
+        <div id="overlay" class="overlay" hidden>
+          <div class="overlay-kind" id="overlay-kind"></div>
+          <div class="overlay-text" id="overlay-text"></div>
+        </div>
+      </div>
+      <p class="caption" id="caption"></p>
+    </div>
+    <aside class="panel">
+      <div class="panel-head"><h2>Assistant</h2></div>
+      <div class="status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Worker progressing normally</span>
+      </div>
+      <div class="cue" id="cue" hidden>
+        <div class="cue-kind" id="cue-kind"></div>
+        <p class="cue-text" id="cue-text"></p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="card" id="rating-card" hidden>
+    <h2>Rate this moment</h2>
+    <div class="q">
+      <span class="qlabel">How <strong>helpful</strong> was the assistant here?</span>
+      <div class="likert" data-name="helpfulness"></div>
+      <div class="anchors"><span>1 — not at all helpful</span><span>7 — very helpful</span></div>
+    </div>
+    <div class="q">
+      <span class="qlabel">How <strong>intrusive</strong> did it feel?</span>
+      <div class="likert" data-name="intrusiveness"></div>
+      <div class="anchors"><span>1 — not at all intrusive</span><span>7 — very intrusive</span></div>
+    </div>
+    <div class="q">
+      <span class="qlabel">Did the <strong>timing</strong> feel right?</span>
+      <div class="likert" data-name="timing_judgment" data-options="too_early|about_right|too_late"></div>
+    </div>
+    <button class="primary" id="btn-next" disabled>Next clip</button>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------- block TLX -->
+<section class="screen" id="screen-tlx" hidden>
+  <div class="card">
+    <h2>Workload for the block you just finished</h2>
+    <p>Rate your experience of <em>using this version of the assistant</em>, from
+      0 (very low) to 100 (very high).</p>
+    <div id="tlx-questions"></div>
+    <button class="primary" id="btn-tlx">Continue</button>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------ ranking -->
+<section class="screen" id="screen-rank" hidden>
+  <div class="card">
+    <h2>Overall preference</h2>
+    <p>Rank the three versions you saw, 1 = most preferred, 3 = least preferred.
+      Use each rank once.</p>
+    <div id="rank-rows"></div>
+    <p class="progress" id="rank-warning"></p>
+    <button class="primary" id="btn-rank" disabled>Finish</button>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------------- done -->
+<section class="screen" id="screen-done" hidden>
+  <div class="card">
+    <h2>Thank you</h2>
+    <p><strong>Debrief.</strong> You saw three versions of the same assistant. One
+      never intervened, one intervened identically at every detected anomaly, and
+      one used a model that forecasts how costly the worker's recovery will be and
+      weighs that against the cost of interrupting. We are testing whether the
+      forecast-driven version is judged more helpful and less intrusive.</p>
+    <p>Export your responses and hand the file to the researcher.</p>
+    <button class="primary" id="btn-export">Export responses (CSV)</button>
+    <p class="progress" id="export-note"></p>
+  </div>
+</section>
+
+<script src="study.js"></script>
+</body>
+</html>

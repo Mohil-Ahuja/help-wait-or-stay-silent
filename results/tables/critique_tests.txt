@@ -1,0 +1,63 @@
+== T1
+                                                   test       measure  subset  self  instructor  correct  self_minus_correct               ci
+T1 instructor speaks in 5 s after the wrong action ends confirm_after     all 0.055       0.116    0.068              -0.013 -0.023 to -0.003
+T1 instructor speaks in 5 s after the wrong action ends confirm_after no drop 0.082       0.116    0.068               0.014   0.001 to 0.029
+T1 instructor speaks in 5 s after the wrong action ends     any_after     all 0.201       0.515    0.186               0.015  -0.002 to 0.033
+T1 instructor speaks in 5 s after the wrong action ends     any_after no drop 0.284       0.514    0.185               0.099   0.076 to 0.123
+T1 instructor speaks in 5 s after the wrong action ends    corr_after     all 0.040       0.316    0.030               0.010   0.002 to 0.019
+T1 instructor speaks in 5 s after the wrong action ends    corr_after no drop 0.055       0.315    0.030               0.025   0.014 to 0.037
+
+== T2
+      kind  latency    n  median_dur  share_ongoing  mean_remaining  saving_eff028  saving_eff1  net_c0.46  net_c1.0  net_c1.7  net_c3.64
+      self      0.5 3061       1.485          0.947           1.827          0.512        1.827      0.052    -0.488    -1.188     -3.128
+      self      1.0 3061       1.485          0.702           1.406          0.394        1.406     -0.066    -0.606    -1.306     -3.246
+      self      1.8 3061       1.485          0.399           0.977          0.273        0.977     -0.187    -0.727    -1.427     -3.367
+instructor      0.5 4052       2.300          0.988           2.778          0.778        2.778      0.318    -0.222    -0.922     -2.862
+instructor      1.0 4052       2.300          0.887           2.302          0.645        2.302      0.185    -0.355    -1.055     -2.995
+instructor      1.8 4052       2.300          0.648           1.681          0.471        1.681      0.011    -0.529    -1.229     -3.169
+
+== T3
+model                                         run  model_mistake  model_correct  model_lift  model_auc_mistake_vs_correct  ref_lift  ref_auc_mistake_vs_correct  model_auc_instr_vs_self
+   I1  holoassist-dialog-klg_test_L0_I1/notalk0.3          0.526          0.409       1.286                         0.604     1.147                       0.559                    0.535
+   I1   holoassist-dialog-klg_val_L0_I1/notalk0.1          0.245          0.181       1.357                         0.559     1.159                       0.572                    0.496
+   I1   holoassist-dialog-klg_val_L0_I1/notalk0.2          0.441          0.333       1.325                         0.600     1.159                       0.572                    0.471
+   I1   holoassist-dialog-klg_val_L0_I1/notalk0.3          0.527          0.413       1.277                         0.602     1.159                       0.572                    0.482
+   I1   holoassist-dialog-klg_val_L0_I1/notalk0.4          0.709          0.609       1.164                         0.571     1.159                       0.572                    0.520
+   I1   holoassist-dialog-klg_val_L0_I1/notalk0.5          0.829          0.760       1.091                         0.544     1.159                       0.572                    0.530
+   I1      holoassist-dialog_test_L0_I1/notalk0.3          0.534          0.408       1.310                         0.611     1.147                       0.559                    0.535
+   I1       holoassist-dialog_val_L0_I1/notalk0.1          0.222          0.153       1.455                         0.577     1.159                       0.572                    0.470
+   I1       holoassist-dialog_val_L0_I1/notalk0.2          0.467          0.355       1.315                         0.603     1.159                       0.572                    0.472
+   I1       holoassist-dialog_val_L0_I1/notalk0.3          0.540          0.405       1.334                         0.618     1.159                       0.572                    0.505
+   I1      holoassist-dialog_val_L0_I1/notalk0.35          0.604          0.485       1.246                         0.594     1.159                       0.572                    0.521
+   I1       holoassist-dialog_val_L0_I1/notalk0.4          0.750          0.623       1.203                         0.595     1.159                       0.572                    0.455
+  I10 holoassist-dialog-klg_test_L0_I10/notalk0.4          0.726          0.575       1.262                         0.617     1.147                       0.559                    0.501
+  I10  holoassist-dialog-klg_val_L0_I10/notalk0.2          0.467          0.368       1.269                         0.588     1.159                       0.572                    0.483
+  I10  holoassist-dialog-klg_val_L0_I10/notalk0.3          0.568          0.451       1.260                         0.601     1.159                       0.572                    0.503
+  I10  holoassist-dialog-klg_val_L0_I10/notalk0.4          0.709          0.583       1.215                         0.601     1.159                       0.572                    0.545
+  I10  holoassist-dialog-klg_val_L0_I10/notalk0.5          0.828          0.735       1.127                         0.575     1.159                       0.572                    0.550
+  I10     holoassist-dialog_test_L0_I10/notalk0.4          0.683          0.539       1.266                         0.612     1.147                       0.559                    0.489
+  I10      holoassist-dialog_val_L0_I10/notalk0.1          0.307          0.227       1.351                         0.580     1.159                       0.572                    0.497
+  I10      holoassist-dialog_val_L0_I10/notalk0.2          0.483          0.364       1.326                         0.610     1.159                       0.572                    0.471
+  I10      holoassist-dialog_val_L0_I10/notalk0.3          0.548          0.429       1.276                         0.606     1.159                       0.572                    0.485
+  I10      holoassist-dialog_val_L0_I10/notalk0.4          0.698          0.561       1.244                         0.609     1.159                       0.572                    0.528
+  I10      holoassist-dialog_val_L0_I10/notalk0.4          0.861          0.775       1.112                         0.568     1.159                       0.572                    0.495
+  I10      holoassist-dialog_val_L0_I10/notalk0.4          0.683          0.548       1.247                         0.607     1.159                       0.572                    0.528
+  I10      holoassist-dialog_val_L0_I10/notalk0.4          0.856          0.773       1.107                         0.564     1.159                       0.572                    0.505
+  I10      holoassist-dialog_val_L0_I10/notalk0.5          0.791          0.672       1.177                         0.590     1.159                       0.572                    0.574
+  I10      holoassist-dialog_val_L0_I10/notalk0.6          0.896          0.797       1.124                         0.595     1.159                       0.572                    0.524
+   I5  holoassist-dialog-klg_test_L0_I5/notalk0.3          0.531          0.416       1.276                         0.602     1.147                       0.559                    0.516
+   I5   holoassist-dialog-klg_val_L0_I5/notalk0.2          0.447          0.346       1.291                         0.593     1.159                       0.572                    0.500
+   I5   holoassist-dialog-klg_val_L0_I5/notalk0.3          0.519          0.422       1.230                         0.585     1.159                       0.572                    0.498
+   I5   holoassist-dialog-klg_val_L0_I5/notalk0.4          0.663          0.539       1.228                         0.595     1.159                       0.572                    0.508
+   I5   holoassist-dialog-klg_val_L0_I5/notalk0.5          0.784          0.675       1.162                         0.580     1.159                       0.572                    0.529
+   I5      holoassist-dialog_test_L0_I5/notalk0.3          0.519          0.398       1.303                         0.608     1.147                       0.559                    0.540
+   I5       holoassist-dialog_val_L0_I5/notalk0.1          0.266          0.198       1.342                         0.563     1.159                       0.572                    0.494
+   I5       holoassist-dialog_val_L0_I5/notalk0.2          0.453          0.351       1.292                         0.596     1.159                       0.572                    0.487
+   I5       holoassist-dialog_val_L0_I5/notalk0.3          0.517          0.402       1.285                         0.604     1.159                       0.572                    0.462
+   I5       holoassist-dialog_val_L0_I5/notalk0.4          0.644          0.513       1.254                         0.602     1.159                       0.572                    0.475
+   I5       holoassist-dialog_val_L0_I5/notalk0.5          0.780          0.654       1.193                         0.590     1.159                       0.572                    0.522
+
+== T4
+test  ref_corrections_on_selffixed  ref_corrections_on_instrfixed  share_on_selffixed
+  T4                       977.467                       1212.267               0.446
+

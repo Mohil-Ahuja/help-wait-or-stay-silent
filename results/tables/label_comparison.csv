@@ -1,0 +1,4 @@
+label,positives,n,positive_rate,median_dur_pos,median_dur_neg
+A escalated (explicit recovery annotated),100,933,0.10718113612004287,7.6253160492836205,2.1671950876911343
+B unproductive (long AND inefficient),180,933,0.19292604501607716,10.434643014809167,1.8059959064092788
+B' strategic (long but efficient),134,933,0.14362272240085744,6.90291768671991,2.006662118232532

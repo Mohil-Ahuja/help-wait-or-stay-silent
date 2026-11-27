@@ -1,0 +1,7 @@
+test,measure,subset,self,instructor,correct,self_minus_correct,ci
+T1 instructor speaks in 5 s after the wrong action ends,confirm_after,all,0.055210715452466516,0.11593625498007969,0.06781125639567936,-0.012600540943212848,-0.023 to -0.003
+T1 instructor speaks in 5 s after the wrong action ends,confirm_after,no drop,0.08211297071129707,0.1164,0.06770666544672675,0.014406305264570318,0.001 to 0.029
+T1 instructor speaks in 5 s after the wrong action ends,any_after,all,0.20058804312316236,0.5151394422310757,0.1857191586128482,0.014868884510314151,-0.002 to 0.033
+T1 instructor speaks in 5 s after the wrong action ends,any_after,no drop,0.2839958158995816,0.5144,0.185301248913491,0.09869456698609061,0.076 to 0.123
+T1 instructor speaks in 5 s after the wrong action ends,corr_after,all,0.040182946749428294,0.3155378486055777,0.03014212620807277,0.010040820541355525,0.002 to 0.019
+T1 instructor speaks in 5 s after the wrong action ends,corr_after,no drop,0.05543933054393305,0.3152,0.03022782377967885,0.025211506764254203,0.014 to 0.037

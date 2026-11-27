@@ -1,0 +1,12 @@
+stat,value
+clock_median_offset,-0.7199999999999989
+clock_within1s,0.13697978596908442
+clock_within3s,0.35434007134363854
+seen_ERROR_instructor,0.5632586997572161
+seen_ERROR_self,0.6170434782608696
+syn_given_seen_instructor,0.46060025542784166
+syn_given_seen_self,0.5134723788049605
+any_utt_real_instructor,0.857566765578635
+any_utt_real_self,0.19443478260869565
+any_utt_syn_instructor,0.8500134879956839
+any_utt_syn_self,0.7480985507246377

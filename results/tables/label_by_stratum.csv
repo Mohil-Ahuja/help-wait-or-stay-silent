@@ -1,0 +1,17 @@
+label,stratum,n,positive_rate
+A escalated,novice trials,848,0.11556603773584906
+A escalated,expert trials,85,0.023529411764705882
+A escalated,type: error_temporal,459,0.058823529411764705
+A escalated,type: error_spatial,343,0.12244897959183673
+A escalated,type: error_handling,150,0.10666666666666667
+A escalated,type: error_wrong_part,25,0.24
+A escalated,type: error_wrong_tool,34,0.2647058823529412
+A escalated,type: error_procedural,139,0.14388489208633093
+B unproductive,novice trials,848,0.2028301886792453
+B unproductive,expert trials,85,0.09411764705882353
+B unproductive,type: error_temporal,459,0.2440087145969499
+B unproductive,type: error_spatial,343,0.15743440233236153
+B unproductive,type: error_handling,150,0.25333333333333335
+B unproductive,type: error_wrong_part,25,0.2
+B unproductive,type: error_wrong_tool,34,0.20588235294117646
+B unproductive,type: error_procedural,139,0.23741007194244604

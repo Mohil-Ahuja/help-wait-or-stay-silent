@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery Burden Assistant — Replay Prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Recovery&nbsp;Burden Assistant</h1>
+    <p class="sub">IMPACT v1.1 replay prototype · forecast-triggered assistance in industrial assembly</p>
+  </div>
+  <div class="controls">
+    <label>Scenario
+      <select id="scenario-select"></select>
+    </label>
+    <label>Condition
+      <select id="condition-select">
+        <option value="none">1 — No intervention</option>
+        <option value="fixed">2 — Fixed intervention</option>
+        <option value="adaptive" selected>3 — Adaptive (forecast-triggered)</option>
+      </select>
+    </label>
+    <button id="replay-btn" type="button">Restart</button>
+  </div>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="video-wrap">
+      <video id="video" preload="auto" playsinline controls></video>
+      <div id="overlay" class="overlay" hidden>
+        <div class="overlay-kind" id="overlay-kind"></div>
+        <div class="overlay-text" id="overlay-text"></div>
+      </div>
+      <div id="no-video" class="no-video" hidden>
+        <p><strong>Clip not found.</strong></p>
+        <p class="mono" id="no-video-path"></p>
+        <p>Run <code>python src/build_prototype.py</code> to cut the clips from the
+           IMPACT ego videos.</p>
+      </div>
+    </div>
+
+    <div class="timeline-wrap">
+      <div id="timeline" class="timeline">
+        <div id="playhead" class="playhead"></div>
+      </div>
+      <div class="timeline-legend">
+        <span><i class="dot low"></i>low predicted burden</span>
+        <span><i class="dot med"></i>medium</span>
+        <span><i class="dot high"></i>high</span>
+        <span class="right mono" id="clock">0.0 s</span>
+      </div>
+    </div>
+
+    <p class="caption" id="scenario-caption"></p>
+  </section>
+
+  <aside class="panel">
+    <div class="panel-head">
+      <span class="pill" id="condition-pill">adaptive</span>
+      <h2>Assistant status</h2>
+    </div>
+
+    <div class="field">
+      <span class="label">Current procedural step</span>
+      <span class="value" id="step-value">—</span>
+    </div>
+
+    <div id="decision-block">
+      <div class="gauge">
+        <div class="gauge-head"><span>Predicted recovery burden <b>U</b></span><span class="mono" id="u-num">—</span></div>
+        <div class="bar"><div class="fill u" id="u-bar"></div></div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-head"><span>Interruption cost <b>C</b></span><span class="mono" id="c-num">—</span></div>
+        <div class="bar"><div class="fill c" id="c-bar"></div></div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-head"><span>Worker skill <b>s<sub>h</sub></b></span><span class="mono" id="sh-num">—</span></div>
+        <div class="bar"><div class="fill sh" id="sh-bar"></div></div>
+      </div>
+
+      <div class="nb">
+        <div class="nb-head">
+          <span>Net benefit <b>NB = U·s<sub>r</sub> − C·s<sub>h</sub></b></span>
+          <span class="mono" id="nb-num">—</span>
+        </div>
+        <div class="nb-track">
+          <div class="nb-zero"></div>
+          <div class="nb-thresh" id="nb-thresh"></div>
+          <div class="nb-marker" id="nb-marker"></div>
+        </div>
+        <div class="nb-scale"><span>silent</span><span>cue</span><span>guidance</span></div>
+      </div>
+    </div>
+
+    <div class="status" id="status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Worker progressing normally</span>
+    </div>
+
+    <div class="cue" id="cue" hidden>
+      <div class="cue-kind" id="cue-kind"></div>
+      <p class="cue-text" id="cue-text"></p>
+    </div>
+
+    <p class="reason" id="reason"></p>
+
+    <details class="ground-truth">
+      <summary>Ground truth (analysis view)</summary>
+      <div id="gt-body" class="mono">—</div>
+    </details>
+  </aside>
+</main>
+
+<footer>
+  <span>Replay of pre-recorded IMPACT trials. The system does not run in real time and does not control a robot.</span>
+  <span>IMPACT v1.1 (Wen et al., 2026), CC BY-NC-SA 4.0 — academic, non-commercial use.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

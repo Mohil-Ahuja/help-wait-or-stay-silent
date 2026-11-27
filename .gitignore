@@ -1,0 +1,25 @@
+# IMPACT bundles and everything extracted from them (38 GB) — see README for
+# the download commands. Never commit dataset assets: CC BY-NC-SA 4.0.
+data/raw/
+
+# Derived but regenerable
+data/processed/gaze/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Collected human-study responses contain participant codes; keep them local
+# unless the ethics approval says otherwise.
+data/human_study/responses.csv
+
+# Prototype clips are re-cut from the IMPACT videos by src/build_prototype.py
+# and are dataset-derived, so they are not redistributed here.
+prototype/videos/
+
+# All datasets and anything derived row-by-row from them stay local (licences:
+# IMPACT CC BY-NC-SA 4.0, Assembly101 CC BY-NC, HoloAssist CDLA-Permissive 2.0, ProAssist as released).
+data/
+hpc/episodes.csv
+prototype/scenarios/
+*.zip
+*.parquet

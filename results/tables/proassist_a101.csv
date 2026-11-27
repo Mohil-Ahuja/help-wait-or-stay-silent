@@ -1,0 +1,2 @@
+videos,dialogues,hours,mistakes,synthetic_corrects_mistake,synthetic_corrects_correct_step,diff_ci,synthetic_speaks_during_mistake,corrections_per_h
+496,4108,,750,0.8080888888888889,0.18843779333158017,0.59 to 0.65,0.9894222222222221,18.099759682688553

@@ -1,0 +1,17 @@
+data,split,features,n,auroc,ci
+mixed sessions,by session,"action only (verb, noun)",3222,0.7176018035345493,0.69-0.74
+mixed sessions,by session,"+ duration, timing, count",3222,0.7301039712443442,0.71-0.75
+mixed sessions,by session,+ task,3222,0.7408435938263626,0.72-0.76
+mixed sessions,by session,"+ history (prev self-fix, recent instructor talk)",3222,0.7592163137897874,0.74-0.78
+mixed sessions,by task,"action only (verb, noun)",3222,0.6441858082010373,0.58-0.70
+mixed sessions,by task,"+ duration, timing, count",3222,0.6471516293295076,0.60-0.69
+mixed sessions,by task,+ task,3222,0.6471516293295076,0.60-0.69
+mixed sessions,by task,"+ history (prev self-fix, recent instructor talk)",3222,0.6907801390487301,0.64-0.73
+all sessions (no drop),by session,"action only (verb, noun)",5952,0.7643602546708645,0.74-0.78
+all sessions (no drop),by session,"+ duration, timing, count",5952,0.7742745142715108,0.75-0.79
+all sessions (no drop),by session,+ task,5952,0.7962640850905174,0.78-0.82
+all sessions (no drop),by session,"+ history (prev self-fix, recent instructor talk)",5952,0.8359072714279796,0.82-0.85
+all sessions (no drop),by task,"action only (verb, noun)",5952,0.658496494262397,0.60-0.71
+all sessions (no drop),by task,"+ duration, timing, count",5952,0.6590235200298272,0.61-0.70
+all sessions (no drop),by task,+ task,5952,0.6590235200298272,0.61-0.70
+all sessions (no drop),by task,"+ history (prev self-fix, recent instructor talk)",5952,0.7758814832843117,0.73-0.81

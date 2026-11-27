@@ -1,0 +1,345 @@
+model                             run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I1 dialog-klg_test_L0_I1/notalk0.3      97          0.0378                 0.0239           0.0732                  0.0732           0.0499                  0.0316            0.0877                   0.0877          0.0504                 0.0329           0.0867                  0.0867
+model                            run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I1 dialog-klg_val_L0_I1/notalk0.1      97          0.0394                 0.0227           0.0543                  0.0542           0.0632                  0.0228            0.0668                   0.0668          0.0655                 0.0243           0.0699                  0.0699
+model                            run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I1 dialog-klg_val_L0_I1/notalk0.2      97          0.0394                 0.0227           0.0543                  0.0542           0.0586                  0.0312            0.0666                   0.0664          0.0588                 0.0316           0.0695                  0.0693
+model                            run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I1 dialog-klg_val_L0_I1/notalk0.3      97          0.0394                 0.0227           0.0543                  0.0542           0.0539                  0.0308            0.0649                   0.0648           0.052                 0.0303           0.0672                  0.0671
+model                            run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I1 dialog-klg_val_L0_I1/notalk0.4      97          0.0394                 0.0227           0.0543                  0.0542           0.0441                  0.0257            0.0606                   0.0605          0.0377                 0.0242            0.056                  0.0559
+model                            run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I1 dialog-klg_val_L0_I1/notalk0.5      97          0.0394                 0.0227           0.0543                  0.0542           0.0423                  0.0249            0.0586                   0.0586          0.0316                 0.0216           0.0491                   0.049
+model                         run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I1 dialog_test_L0_I1/notalk0.3      97          0.0378                 0.0239           0.0732                  0.0732           0.0502                   0.032              0.09                     0.09          0.0508                 0.0334           0.0907                  0.0907
+model                        run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I1 dialog_val_L0_I1/notalk0.1      97          0.0394                 0.0227           0.0543                  0.0542           0.0674                  0.0355            0.0652                   0.0652          0.0678                 0.0367           0.0721                  0.0721
+model                        run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I1 dialog_val_L0_I1/notalk0.2      97          0.0394                 0.0227           0.0543                  0.0542            0.058                  0.0319            0.0663                   0.0661           0.058                 0.0324           0.0692                  0.0692
+model                        run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I1 dialog_val_L0_I1/notalk0.3      97          0.0394                 0.0227           0.0543                  0.0542           0.0538                  0.0314             0.068                   0.0678          0.0517                 0.0307           0.0708                  0.0708
+model                         run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I1 dialog_val_L0_I1/notalk0.35      97          0.0394                 0.0227           0.0543                  0.0542           0.0487                  0.0286            0.0606                   0.0605          0.0423                  0.027           0.0607                  0.0607
+model                        run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I1 dialog_val_L0_I1/notalk0.4      97          0.0394                 0.0227           0.0543                  0.0542           0.0457                  0.0274            0.0586                   0.0585          0.0402                 0.0277           0.0509                  0.0509
+model                              run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog-klg_test_L0_I10/notalk0.4      97          0.0378                 0.0239           0.0732                  0.0732            0.047                  0.0322            0.0808                   0.0808          0.0487                 0.0358           0.0759                  0.0759
+model                             run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog-klg_val_L0_I10/notalk0.2      97          0.0394                 0.0227           0.0543                  0.0542           0.0544                  0.0289            0.0658                   0.0656          0.0522                 0.0286           0.0668                  0.0667
+model                             run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog-klg_val_L0_I10/notalk0.3      97          0.0394                 0.0227           0.0543                  0.0542            0.052                  0.0303            0.0642                    0.064          0.0484                 0.0286           0.0637                  0.0636
+model                             run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog-klg_val_L0_I10/notalk0.4      97          0.0394                 0.0227           0.0543                  0.0542           0.0466                  0.0283             0.064                   0.0639          0.0412                 0.0274           0.0626                  0.0625
+model                             run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog-klg_val_L0_I10/notalk0.5      97          0.0394                 0.0227           0.0543                  0.0542           0.0422                  0.0245            0.0592                   0.0591          0.0333                 0.0225           0.0542                  0.0542
+model                          run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog_test_L0_I10/notalk0.4      97          0.0378                 0.0239           0.0732                  0.0732           0.0467                  0.0316            0.0823                   0.0823          0.0458                 0.0332           0.0806                  0.0806
+model                         run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog_val_L0_I10/notalk0.1      97          0.0394                 0.0227           0.0543                  0.0542           0.0621                  0.0297            0.0715                   0.0715          0.0628                 0.0314           0.0746                  0.0746
+model                         run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog_val_L0_I10/notalk0.2      97          0.0394                 0.0227           0.0543                  0.0542           0.0587                  0.0336            0.0679                   0.0677          0.0567                 0.0328           0.0696                  0.0695
+model                         run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog_val_L0_I10/notalk0.3      97          0.0394                 0.0227           0.0543                  0.0542           0.0548                  0.0321            0.0668                   0.0667          0.0516                 0.0307           0.0673                  0.0672
+model                         run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog_val_L0_I10/notalk0.4      97          0.0394                 0.0227           0.0543                  0.0542           0.0412                  0.0248            0.0573                   0.0572          0.0342                  0.022           0.0419                  0.0419
+model                         run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog_val_L0_I10/notalk0.4      97          0.0394                 0.0227           0.0543                  0.0542           0.0409                  0.0249            0.0572                   0.0571          0.0345                 0.0223           0.0423                  0.0423
+model                         run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog_val_L0_I10/notalk0.4      97          0.0394                 0.0227           0.0543                  0.0542           0.0465                  0.0284            0.0647                   0.0646          0.0413                 0.0271            0.066                  0.0658
+model                         run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog_val_L0_I10/notalk0.4      97          0.0394                 0.0227           0.0543                  0.0542           0.0461                   0.028            0.0641                    0.064           0.041                 0.0273           0.0669                  0.0668
+model                         run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog_val_L0_I10/notalk0.5      97          0.0394                 0.0227           0.0543                  0.0542           0.0431                  0.0263            0.0623                   0.0623          0.0345                 0.0238           0.0562                  0.0561
+model                         run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+  I10 dialog_val_L0_I10/notalk0.6      97          0.0394                 0.0227           0.0543                  0.0542            0.042                  0.0248            0.0569                   0.0569          0.0364                 0.0262           0.0504                  0.0504
+model                             run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I5 dialog-klg_test_L0_I5/notalk0.3      97          0.0378                 0.0239           0.0732                  0.0732           0.0516                   0.033            0.0881                   0.0881          0.0504                  0.033           0.0859                  0.0859
+model                            run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I5 dialog-klg_val_L0_I5/notalk0.2      97          0.0394                 0.0227           0.0543                  0.0542           0.0557                  0.0294             0.067                   0.0668          0.0549                 0.0296           0.0699                  0.0697
+model                            run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I5 dialog-klg_val_L0_I5/notalk0.3      97          0.0394                 0.0227           0.0543                  0.0542            0.052                  0.0295            0.0655                   0.0653          0.0513                 0.0302           0.0663                  0.0661
+model                            run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I5 dialog-klg_val_L0_I5/notalk0.4      97          0.0394                 0.0227           0.0543                  0.0542           0.0465                  0.0289            0.0631                    0.063          0.0404                 0.0273           0.0607                  0.0605
+model                            run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I5 dialog-klg_val_L0_I5/notalk0.5      97          0.0394                 0.0227           0.0543                  0.0542           0.0435                  0.0257            0.0608                   0.0607          0.0346                 0.0247           0.0527                  0.0527
+model                         run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I5 dialog_test_L0_I5/notalk0.3      97          0.0378                 0.0239           0.0732                  0.0732           0.0516                  0.0329            0.0897                   0.0897          0.0518                 0.0336           0.0904                  0.0904
+model                        run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I5 dialog_val_L0_I5/notalk0.1      97          0.0394                 0.0227           0.0543                  0.0542           0.0616                  0.0303            0.0692                   0.0688          0.0617                 0.0308            0.073                  0.0727
+model                        run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I5 dialog_val_L0_I5/notalk0.2      97          0.0394                 0.0227           0.0543                  0.0542           0.0566                  0.0311            0.0655                   0.0653           0.055                 0.0306            0.069                  0.0689
+model                        run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I5 dialog_val_L0_I5/notalk0.3      97          0.0394                 0.0227           0.0543                  0.0542           0.0564                  0.0329            0.0656                   0.0654          0.0552                 0.0328            0.068                  0.0679
+model                        run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I5 dialog_val_L0_I5/notalk0.4      97          0.0394                 0.0227           0.0543                  0.0542           0.0492                  0.0303            0.0638                   0.0637           0.045                 0.0307           0.0651                   0.065
+model                        run  videos  ref_share_self  ref_share_self_nodrop  ref_share_instr  ref_share_instr_nodrop  mref_share_self  mref_share_self_nodrop  mref_share_instr  mref_share_instr_nodrop  gen_share_self  gen_share_self_nodrop  gen_share_instr  gen_share_instr_nodrop
+   I5 dialog_val_L0_I5/notalk0.5      97          0.0394                 0.0227           0.0543                  0.0542           0.0441                  0.0272            0.0611                   0.0611          0.0382                 0.0284           0.0566                  0.0566
+saved 38
+predictor AUROC: by session 0.856, by task 0.787
+model                            run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I1 dialog-klg_val_L0_I1/notalk0.1    none  NaN      0.992   0.161 0.277   2474        0.236       0.257      NaN         NaN
+   I1 dialog-klg_val_L0_I1/notalk0.1 session  0.3      0.992   0.149 0.259   2291        0.167       0.040    0.259         0.0
+   I1 dialog-klg_val_L0_I1/notalk0.1 session  0.5      0.992   0.152 0.264   2341        0.214       0.072    0.264         0.0
+   I1 dialog-klg_val_L0_I1/notalk0.1 session  0.7      0.992   0.154 0.267   2369        0.234       0.097    0.267         0.0
+   I1 dialog-klg_val_L0_I1/notalk0.1    task  0.5      0.992   0.151 0.262   2325        0.188       0.063    0.262         0.0
+   I1 dialog-klg_val_L0_I1/notalk0.1  oracle  0.5      0.993   0.150 0.261   2312        0.233       0.000    0.261         0.0
+model                        run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I1 dialog_val_L0_I1/notalk0.1    none  NaN      0.986   0.148 0.257   2287        0.204       0.246      NaN         NaN
+   I1 dialog_val_L0_I1/notalk0.1 session  0.3      0.985   0.136 0.240   2112        0.141       0.042    0.240         0.0
+   I1 dialog_val_L0_I1/notalk0.1 session  0.5      0.985   0.140 0.245   2162        0.176       0.070    0.245         0.0
+   I1 dialog_val_L0_I1/notalk0.1 session  0.7      0.985   0.142 0.249   2204        0.199       0.114    0.249         0.0
+   I1 dialog_val_L0_I1/notalk0.1    task  0.5      0.985   0.140 0.245   2169        0.167       0.091    0.245         0.0
+   I1 dialog_val_L0_I1/notalk0.1  oracle  0.5      0.985   0.138 0.242   2132        0.201       0.000    0.242         0.0
+model                         run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I1 dialog_test_L0_I1/notalk0.3    none  NaN      0.914   0.415 0.570   6320        0.549       0.510      NaN         NaN
+   I1 dialog_test_L0_I1/notalk0.3 session  0.3      0.913   0.382 0.539   5831        0.319       0.116    0.539       0.001
+   I1 dialog_test_L0_I1/notalk0.3 session  0.5      0.913   0.399 0.555   6082        0.463       0.240    0.556       0.000
+   I1 dialog_test_L0_I1/notalk0.3 session  0.7      0.913   0.405 0.561   6173        0.512       0.317    0.561       0.000
+   I1 dialog_test_L0_I1/notalk0.3    task  0.5      0.912   0.399 0.556   6098        0.466       0.283    0.557       0.001
+   I1 dialog_test_L0_I1/notalk0.3  oracle  0.5      0.914   0.394 0.550   5999        0.539       0.000    0.550       0.001
+model                            run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I1 dialog-klg_val_L0_I1/notalk0.2    none  NaN      0.973   0.321 0.482   5034        0.425       0.463      NaN         NaN
+   I1 dialog-klg_val_L0_I1/notalk0.2 session  0.3      0.972   0.298 0.456   4680        0.279       0.082    0.457         0.0
+   I1 dialog-klg_val_L0_I1/notalk0.2 session  0.5      0.972   0.306 0.466   4807        0.373       0.160    0.466         0.0
+   I1 dialog-klg_val_L0_I1/notalk0.2 session  0.7      0.972   0.311 0.471   4877        0.410       0.232    0.471         0.0
+   I1 dialog-klg_val_L0_I1/notalk0.2    task  0.5      0.972   0.306 0.466   4807        0.341       0.183    0.466         0.0
+   I1 dialog-klg_val_L0_I1/notalk0.2  oracle  0.5      0.972   0.302 0.461   4738        0.421       0.000    0.461         0.0
+model                             run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog-klg_val_L0_I10/notalk0.2    none  NaN      0.894   0.344 0.497   5881        0.457       0.480      NaN         NaN
+  I10 dialog-klg_val_L0_I10/notalk0.2 session  0.3      0.891   0.321 0.472   5498        0.300       0.090    0.473       0.001
+  I10 dialog-klg_val_L0_I10/notalk0.2 session  0.5      0.892   0.330 0.482   5641        0.403       0.175    0.482       0.000
+  I10 dialog-klg_val_L0_I10/notalk0.2 session  0.7      0.893   0.335 0.487   5724        0.444       0.257    0.488       0.000
+  I10 dialog-klg_val_L0_I10/notalk0.2    task  0.5      0.892   0.330 0.482   5647        0.374       0.200    0.483       0.000
+  I10 dialog-klg_val_L0_I10/notalk0.2  oracle  0.5      0.891   0.326 0.477   5574        0.451       0.000    0.478       0.001
+model                        run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I1 dialog_val_L0_I1/notalk0.2    none  NaN      0.975   0.349 0.514   5461        0.451       0.488      NaN         NaN
+   I1 dialog_val_L0_I1/notalk0.2 session  0.3      0.974   0.324 0.486   5067        0.290       0.080    0.486         0.0
+   I1 dialog_val_L0_I1/notalk0.2 session  0.5      0.974   0.333 0.496   5213        0.392       0.171    0.496         0.0
+   I1 dialog_val_L0_I1/notalk0.2 session  0.7      0.975   0.338 0.502   5296        0.437       0.253    0.502         0.0
+   I1 dialog_val_L0_I1/notalk0.2    task  0.5      0.975   0.333 0.497   5217        0.362       0.204    0.497         0.0
+   I1 dialog_val_L0_I1/notalk0.2  oracle  0.5      0.974   0.328 0.491   5144        0.448       0.000    0.491         0.0
+model                             run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I1 dialog-klg_test_L0_I1/notalk0.3    none  NaN      0.917   0.409 0.565   6205        0.540       0.502      NaN         NaN
+   I1 dialog-klg_test_L0_I1/notalk0.3 session  0.3      0.915   0.377 0.535   5744        0.316       0.118    0.536       0.000
+   I1 dialog-klg_test_L0_I1/notalk0.3 session  0.5      0.916   0.393 0.550   5978        0.458       0.232    0.551       0.000
+   I1 dialog-klg_test_L0_I1/notalk0.3 session  0.7      0.916   0.399 0.556   6064        0.505       0.313    0.556       0.000
+   I1 dialog-klg_test_L0_I1/notalk0.3    task  0.5      0.915   0.394 0.551   5995        0.460       0.285    0.552       0.001
+   I1 dialog-klg_test_L0_I1/notalk0.3  oracle  0.5      0.917   0.388 0.545   5892        0.531       0.000    0.545       0.001
+model                            run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I1 dialog-klg_val_L0_I1/notalk0.3    none  NaN      0.926   0.411 0.569   6769        0.520       0.537      NaN         NaN
+   I1 dialog-klg_val_L0_I1/notalk0.3 session  0.3      0.923   0.383 0.541   6324        0.329       0.101    0.543       0.001
+   I1 dialog-klg_val_L0_I1/notalk0.3 session  0.5      0.924   0.393 0.552   6494        0.453       0.202    0.553       0.000
+   I1 dialog-klg_val_L0_I1/notalk0.3 session  0.7      0.924   0.400 0.558   6596        0.505       0.299    0.559       0.000
+   I1 dialog-klg_val_L0_I1/notalk0.3    task  0.5      0.924   0.394 0.553   6510        0.426       0.238    0.554       0.000
+   I1 dialog-klg_val_L0_I1/notalk0.3  oracle  0.5      0.924   0.389 0.547   6417        0.514       0.000    0.548       0.000
+model                        run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I1 dialog_val_L0_I1/notalk0.3    none  NaN      0.934   0.410 0.570   6706        0.543       0.537      NaN         NaN
+   I1 dialog_val_L0_I1/notalk0.3 session  0.3      0.932   0.382 0.542   6262        0.339       0.107    0.543       0.001
+   I1 dialog_val_L0_I1/notalk0.3 session  0.5      0.933   0.393 0.553   6424        0.461       0.200    0.554       0.000
+   I1 dialog_val_L0_I1/notalk0.3 session  0.7      0.933   0.399 0.559   6533        0.524       0.297    0.560       0.000
+   I1 dialog_val_L0_I1/notalk0.3    task  0.5      0.933   0.394 0.554   6445        0.437       0.244    0.555       0.000
+   I1 dialog_val_L0_I1/notalk0.3  oracle  0.5      0.932   0.388 0.548   6359        0.539       0.000    0.550       0.000
+model                             run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog-klg_val_L0_I10/notalk0.3    none  NaN      0.850   0.436 0.576   7833        0.571       0.564      NaN         NaN
+  I10 dialog-klg_val_L0_I10/notalk0.3 session  0.3      0.845   0.408 0.550   7360        0.367       0.107    0.553       0.001
+  I10 dialog-klg_val_L0_I10/notalk0.3 session  0.5      0.847   0.418 0.560   7537        0.482       0.215    0.562       0.000
+  I10 dialog-klg_val_L0_I10/notalk0.3 session  0.7      0.848   0.425 0.566   7653        0.547       0.322    0.568       0.001
+  I10 dialog-klg_val_L0_I10/notalk0.3    task  0.5      0.847   0.420 0.561   7561        0.466       0.259    0.563       0.001
+  I10 dialog-klg_val_L0_I10/notalk0.3  oracle  0.5      0.846   0.413 0.555   7454        0.562       0.000    0.558       0.000
+model                         run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I1 dialog_val_L0_I1/notalk0.35    none  NaN      0.753   0.502 0.602  10160        0.614       0.590      NaN         NaN
+   I1 dialog_val_L0_I1/notalk0.35 session  0.3      0.748   0.470 0.577   9587        0.370       0.118    0.581       0.001
+   I1 dialog_val_L0_I1/notalk0.35 session  0.5      0.750   0.482 0.586   9805        0.518       0.225    0.590       0.001
+   I1 dialog_val_L0_I1/notalk0.35 session  0.7      0.750   0.490 0.592   9959        0.598       0.339    0.595       0.000
+   I1 dialog_val_L0_I1/notalk0.35    task  0.5      0.749   0.483 0.588   9839        0.498       0.276    0.591       0.001
+   I1 dialog_val_L0_I1/notalk0.35  oracle  0.5      0.748   0.477 0.582   9730        0.610       0.000    0.587       0.001
+model                              run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog-klg_test_L0_I10/notalk0.4    none  NaN      0.683   0.576 0.625  11753        0.729       0.720      NaN         NaN
+  I10 dialog-klg_test_L0_I10/notalk0.4 session  0.3      0.677   0.534 0.597  10992        0.417       0.191    0.602       0.001
+  I10 dialog-klg_test_L0_I10/notalk0.4 session  0.5      0.681   0.557 0.613  11398        0.627       0.366    0.614       0.001
+  I10 dialog-klg_test_L0_I10/notalk0.4 session  0.7      0.680   0.564 0.617  11548        0.688       0.490    0.619       0.001
+  I10 dialog-klg_test_L0_I10/notalk0.4    task  0.5      0.679   0.557 0.612  11421        0.625       0.427    0.615       0.001
+  I10 dialog-klg_test_L0_I10/notalk0.4  oracle  0.5      0.681   0.547 0.607  11181        0.718       0.000    0.608       0.001
+model                            run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I1 dialog-klg_val_L0_I1/notalk0.4    none  NaN      0.488   0.649 0.557  20286        0.722       0.691      NaN         NaN
+   I1 dialog-klg_val_L0_I1/notalk0.4 session  0.3      0.485   0.610 0.540  19193        0.422       0.135    0.544       0.001
+   I1 dialog-klg_val_L0_I1/notalk0.4 session  0.5      0.486   0.625 0.547  19655        0.603       0.265    0.550       0.001
+   I1 dialog-klg_val_L0_I1/notalk0.4 session  0.7      0.485   0.634 0.550  19948        0.702       0.408    0.553       0.001
+   I1 dialog-klg_val_L0_I1/notalk0.4    task  0.5      0.484   0.628 0.547  19780        0.600       0.335    0.551       0.001
+   I1 dialog-klg_val_L0_I1/notalk0.4  oracle  0.5      0.484   0.620 0.544  19522        0.713       0.000    0.548       0.001
+model                        run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I1 dialog_val_L0_I1/notalk0.4    none  NaN      0.458   0.666 0.543  22201        0.734       0.771      NaN         NaN
+   I1 dialog_val_L0_I1/notalk0.4 session  0.3      0.453   0.626 0.526  21057        0.432       0.150    0.531       0.001
+   I1 dialog_val_L0_I1/notalk0.4 session  0.5      0.455   0.641 0.532  21511        0.614       0.288    0.536       0.001
+   I1 dialog_val_L0_I1/notalk0.4 session  0.7      0.455   0.651 0.536  21833        0.715       0.453    0.539       0.001
+   I1 dialog_val_L0_I1/notalk0.4    task  0.5      0.454   0.644 0.532  21645        0.607       0.368    0.537       0.001
+   I1 dialog_val_L0_I1/notalk0.4  oracle  0.5      0.455   0.635 0.530  21308        0.728       0.000    0.534       0.001
+model                         run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog_val_L0_I10/notalk0.1    none  NaN      0.961   0.203 0.335   3217        0.301       0.314      NaN         NaN
+  I10 dialog_val_L0_I10/notalk0.1 session  0.3      0.961   0.186 0.312   2958        0.192       0.046    0.312         0.0
+  I10 dialog_val_L0_I10/notalk0.1 session  0.5      0.961   0.192 0.321   3054        0.262       0.105    0.321         0.0
+  I10 dialog_val_L0_I10/notalk0.1 session  0.7      0.961   0.195 0.325   3103        0.297       0.149    0.325         0.0
+  I10 dialog_val_L0_I10/notalk0.1    task  0.5      0.961   0.192 0.320   3049        0.237       0.109    0.320         0.0
+  I10 dialog_val_L0_I10/notalk0.1  oracle  0.5      0.961   0.190 0.317   3015        0.295       0.000    0.317         0.0
+model                             run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog-klg_val_L0_I10/notalk0.5    none  NaN      0.409   0.765 0.533  28519        0.852       0.798      NaN         NaN
+  I10 dialog-klg_val_L0_I10/notalk0.5 session  0.3      0.404   0.721 0.518  27225        0.515       0.158    0.524       0.001
+  I10 dialog-klg_val_L0_I10/notalk0.5 session  0.5      0.406   0.738 0.524  27772        0.712       0.301    0.528       0.001
+  I10 dialog-klg_val_L0_I10/notalk0.5 session  0.7      0.406   0.749 0.527  28131        0.833       0.465    0.531       0.000
+  I10 dialog-klg_val_L0_I10/notalk0.5    task  0.5      0.405   0.740 0.523  27927        0.707       0.383    0.529       0.001
+  I10 dialog-klg_val_L0_I10/notalk0.5  oracle  0.5      0.405   0.732 0.521  27569        0.846       0.000    0.527       0.001
+model                            run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I1 dialog-klg_val_L0_I1/notalk0.5    none  NaN      0.265   0.824 0.401  47442        0.846       0.808      NaN         NaN
+   I1 dialog-klg_val_L0_I1/notalk0.5 session  0.3      0.261   0.776 0.391  45360        0.502       0.158    0.397       0.001
+   I1 dialog-klg_val_L0_I1/notalk0.5 session  0.5      0.262   0.795 0.394  46239        0.699       0.307    0.398       0.000
+   I1 dialog-klg_val_L0_I1/notalk0.5 session  0.7      0.263   0.806 0.396  46819        0.825       0.474    0.400       0.000
+   I1 dialog-klg_val_L0_I1/notalk0.5    task  0.5      0.262   0.797 0.394  46484        0.715       0.392    0.399       0.000
+   I1 dialog-klg_val_L0_I1/notalk0.5  oracle  0.5      0.262   0.788 0.393  45941        0.843       0.000    0.398       0.000
+model                         run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog_val_L0_I10/notalk0.2    none  NaN      0.917   0.349 0.506   5815        0.470       0.499      NaN         NaN
+  I10 dialog_val_L0_I10/notalk0.2 session  0.3      0.915   0.324 0.478   5399        0.295       0.095    0.479       0.000
+  I10 dialog_val_L0_I10/notalk0.2 session  0.5      0.916   0.333 0.489   5555        0.397       0.189    0.489       0.000
+  I10 dialog_val_L0_I10/notalk0.2 session  0.7      0.915   0.339 0.495   5650        0.456       0.274    0.495       0.000
+  I10 dialog_val_L0_I10/notalk0.2    task  0.5      0.916   0.334 0.489   5563        0.374       0.213    0.490       0.000
+  I10 dialog_val_L0_I10/notalk0.2  oracle  0.5      0.915   0.329 0.484   5485        0.461       0.000    0.485       0.001
+model                             run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog-klg_val_L0_I10/notalk0.4    none  NaN      0.695   0.585 0.635  12835        0.728       0.684      NaN         NaN
+  I10 dialog-klg_val_L0_I10/notalk0.4 session  0.3      0.689   0.548 0.611  12141        0.438       0.139    0.616       0.001
+  I10 dialog-klg_val_L0_I10/notalk0.4 session  0.5      0.692   0.563 0.621  12415        0.607       0.269    0.624       0.001
+  I10 dialog-klg_val_L0_I10/notalk0.4 session  0.7      0.692   0.572 0.626  12607        0.703       0.411    0.629       0.001
+  I10 dialog-klg_val_L0_I10/notalk0.4    task  0.5      0.691   0.565 0.622  12492        0.608       0.335    0.626       0.001
+  I10 dialog-klg_val_L0_I10/notalk0.4  oracle  0.5      0.690   0.557 0.616  12306        0.713       0.000    0.621       0.001
+model                         run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog_val_L0_I10/notalk0.4    none  NaN      0.711   0.550 0.620  11792        0.699       0.663      NaN         NaN
+  I10 dialog_val_L0_I10/notalk0.4 session  0.3      0.707   0.515 0.596  11106        0.419       0.130    0.599       0.001
+  I10 dialog_val_L0_I10/notalk0.4 session  0.5      0.709   0.528 0.605  11367        0.581       0.244    0.607       0.001
+  I10 dialog_val_L0_I10/notalk0.4 session  0.7      0.708   0.537 0.611  11571        0.674       0.385    0.614       0.000
+  I10 dialog_val_L0_I10/notalk0.4    task  0.5      0.707   0.531 0.606  11461        0.578       0.318    0.610       0.001
+  I10 dialog_val_L0_I10/notalk0.4  oracle  0.5      0.706   0.523 0.601  11305        0.687       0.000    0.605       0.001
+model                         run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog_val_L0_I10/notalk0.3    none  NaN      0.873   0.419 0.566   7323        0.541       0.556      NaN         NaN
+  I10 dialog_val_L0_I10/notalk0.3 session  0.3      0.869   0.389 0.538   6837        0.339       0.105    0.540       0.001
+  I10 dialog_val_L0_I10/notalk0.3 session  0.5      0.871   0.400 0.549   7020        0.464       0.208    0.550       0.001
+  I10 dialog_val_L0_I10/notalk0.3 session  0.7      0.871   0.407 0.555   7138        0.521       0.314    0.556       0.000
+  I10 dialog_val_L0_I10/notalk0.3    task  0.5      0.871   0.402 0.550   7043        0.443       0.251    0.551       0.001
+  I10 dialog_val_L0_I10/notalk0.3  oracle  0.5      0.870   0.396 0.544   6945        0.533       0.000    0.546       0.000
+model                          run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog_test_L0_I10/notalk0.4    none  NaN      0.704   0.543 0.613  10738        0.686       0.677      NaN         NaN
+  I10 dialog_test_L0_I10/notalk0.4 session  0.3      0.700   0.503 0.585   9994        0.393       0.163    0.588       0.001
+  I10 dialog_test_L0_I10/notalk0.4 session  0.5      0.702   0.524 0.600  10399        0.591       0.343    0.602       0.001
+  I10 dialog_test_L0_I10/notalk0.4 session  0.7      0.702   0.532 0.605  10556        0.648       0.457    0.607       0.000
+  I10 dialog_test_L0_I10/notalk0.4    task  0.5      0.701   0.525 0.600  10422        0.586       0.404    0.602       0.001
+  I10 dialog_test_L0_I10/notalk0.4  oracle  0.5      0.703   0.517 0.596  10246        0.678       0.000    0.597       0.001
+model                        run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I5 dialog_val_L0_I5/notalk0.1    none  NaN      0.984   0.182 0.307   2821        0.258       0.276      NaN         NaN
+   I5 dialog_val_L0_I5/notalk0.1 session  0.3      0.984   0.169 0.288   2618        0.173       0.051    0.288         0.0
+   I5 dialog_val_L0_I5/notalk0.1 session  0.5      0.984   0.173 0.295   2690        0.231       0.093    0.295         0.0
+   I5 dialog_val_L0_I5/notalk0.1 session  0.7      0.983   0.176 0.298   2725        0.247       0.137    0.298         0.0
+   I5 dialog_val_L0_I5/notalk0.1    task  0.5      0.984   0.172 0.293   2673        0.198       0.095    0.293         0.0
+   I5 dialog_val_L0_I5/notalk0.1  oracle  0.5      0.983   0.171 0.291   2647        0.253       0.000    0.291         0.0
+model                            run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I5 dialog-klg_val_L0_I5/notalk0.3    none  NaN      0.920   0.411 0.568   6819        0.520       0.518      NaN         NaN
+   I5 dialog-klg_val_L0_I5/notalk0.3 session  0.3      0.918   0.384 0.542   6392        0.329       0.107    0.543         0.0
+   I5 dialog-klg_val_L0_I5/notalk0.3 session  0.5      0.919   0.394 0.552   6549        0.450       0.187    0.552         0.0
+   I5 dialog-klg_val_L0_I5/notalk0.3 session  0.7      0.919   0.401 0.558   6656        0.502       0.290    0.559         0.0
+   I5 dialog-klg_val_L0_I5/notalk0.3    task  0.5      0.918   0.396 0.553   6574        0.426       0.229    0.554         0.0
+   I5 dialog-klg_val_L0_I5/notalk0.3  oracle  0.5      0.919   0.389 0.547   6469        0.512       0.000    0.548         0.0
+model                            run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I5 dialog-klg_val_L0_I5/notalk0.2    none  NaN      0.962   0.332 0.493   5262        0.447       0.448      NaN         NaN
+   I5 dialog-klg_val_L0_I5/notalk0.2 session  0.3      0.961   0.309 0.467   4898        0.279       0.080    0.468         0.0
+   I5 dialog-klg_val_L0_I5/notalk0.2 session  0.5      0.962   0.317 0.477   5034        0.386       0.150    0.477         0.0
+   I5 dialog-klg_val_L0_I5/notalk0.2 session  0.7      0.962   0.322 0.483   5116        0.432       0.234    0.483         0.0
+   I5 dialog-klg_val_L0_I5/notalk0.2    task  0.5      0.961   0.318 0.478   5049        0.362       0.181    0.478         0.0
+   I5 dialog-klg_val_L0_I5/notalk0.2  oracle  0.5      0.961   0.313 0.472   4973        0.443       0.000    0.473         0.0
+model                             run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I5 dialog-klg_test_L0_I5/notalk0.3    none  NaN      0.917   0.409 0.566   6214        0.538       0.518      NaN         NaN
+   I5 dialog-klg_test_L0_I5/notalk0.3 session  0.3      0.914   0.378 0.534   5750        0.311       0.128    0.536       0.001
+   I5 dialog-klg_test_L0_I5/notalk0.3 session  0.5      0.915   0.393 0.550   5987        0.455       0.246    0.551       0.000
+   I5 dialog-klg_test_L0_I5/notalk0.3 session  0.7      0.916   0.399 0.556   6073        0.502       0.327    0.557       0.000
+   I5 dialog-klg_test_L0_I5/notalk0.3    task  0.5      0.915   0.394 0.551   6003        0.456       0.299    0.552       0.000
+   I5 dialog-klg_test_L0_I5/notalk0.3  oracle  0.5      0.915   0.388 0.544   5901        0.527       0.000    0.546       0.000
+model                         run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog_val_L0_I10/notalk0.4    none  NaN      0.653   0.564 0.605  13182        0.713       0.678      NaN         NaN
+  I10 dialog_val_L0_I10/notalk0.4 session  0.3      0.651   0.528 0.583  12385        0.422       0.131    0.585       0.001
+  I10 dialog_val_L0_I10/notalk0.4 session  0.5      0.652   0.542 0.592  12687        0.588       0.246    0.593       0.001
+  I10 dialog_val_L0_I10/notalk0.4 session  0.7      0.650   0.551 0.596  12943        0.691       0.390    0.599       0.001
+  I10 dialog_val_L0_I10/notalk0.4    task  0.5      0.648   0.545 0.592  12832        0.591       0.322    0.596       0.000
+  I10 dialog_val_L0_I10/notalk0.4  oracle  0.5      0.648   0.537 0.587  12641        0.702       0.000    0.592       0.001
+model                         run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog_val_L0_I10/notalk0.4    none  NaN      0.281   0.755 0.409  41029        0.863       0.859      NaN         NaN
+  I10 dialog_val_L0_I10/notalk0.4 session  0.3      0.276   0.711 0.398  39257        0.520       0.150    0.404       0.001
+  I10 dialog_val_L0_I10/notalk0.4 session  0.5      0.279   0.729 0.403  39927        0.715       0.301    0.406       0.001
+  I10 dialog_val_L0_I10/notalk0.4 session  0.7      0.279   0.739 0.405  40422        0.841       0.490    0.408       0.000
+  I10 dialog_val_L0_I10/notalk0.4    task  0.5      0.278   0.730 0.403  40014        0.710       0.381    0.407       0.000
+  I10 dialog_val_L0_I10/notalk0.4  oracle  0.5      0.278   0.722 0.402  39624        0.859       0.000    0.406       0.001
+model                         run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I5 dialog_test_L0_I5/notalk0.3    none  NaN      0.938   0.395 0.556   5866        0.534       0.494      NaN         NaN
+   I5 dialog_test_L0_I5/notalk0.3 session  0.3      0.938   0.364 0.525   5412        0.309       0.120    0.525         0.0
+   I5 dialog_test_L0_I5/notalk0.3 session  0.5      0.937   0.380 0.540   5640        0.450       0.228    0.541         0.0
+   I5 dialog_test_L0_I5/notalk0.3 session  0.7      0.938   0.386 0.546   5726        0.499       0.305    0.547         0.0
+   I5 dialog_test_L0_I5/notalk0.3    task  0.5      0.937   0.381 0.542   5660        0.455       0.278    0.542         0.0
+   I5 dialog_test_L0_I5/notalk0.3  oracle  0.5      0.938   0.374 0.535   5562        0.525       0.000    0.536         0.0
+model                         run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog_val_L0_I10/notalk0.4    none  NaN      0.283   0.752 0.411  40532        0.859       0.851      NaN         NaN
+  I10 dialog_val_L0_I10/notalk0.4 session  0.3      0.279   0.708 0.400  38766        0.515       0.150    0.406       0.001
+  I10 dialog_val_L0_I10/notalk0.4 session  0.5      0.281   0.726 0.405  39436        0.710       0.301    0.408       0.000
+  I10 dialog_val_L0_I10/notalk0.4 session  0.7      0.281   0.736 0.407  39931        0.837       0.490    0.410       0.000
+  I10 dialog_val_L0_I10/notalk0.4    task  0.5      0.281   0.727 0.405  39526        0.709       0.381    0.409       0.000
+  I10 dialog_val_L0_I10/notalk0.4  oracle  0.5      0.281   0.719 0.404  39133        0.854       0.000    0.407       0.001
+model                        run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I5 dialog_val_L0_I5/notalk0.2    none  NaN      0.971   0.339 0.503   5330        0.447       0.461      NaN         NaN
+   I5 dialog_val_L0_I5/notalk0.2 session  0.3      0.971   0.316 0.477   4964        0.279       0.095    0.477         0.0
+   I5 dialog_val_L0_I5/notalk0.2 session  0.5      0.971   0.325 0.487   5104        0.387       0.170    0.487         0.0
+   I5 dialog_val_L0_I5/notalk0.2 session  0.7      0.971   0.330 0.493   5188        0.434       0.257    0.493         0.0
+   I5 dialog_val_L0_I5/notalk0.2    task  0.5      0.971   0.326 0.488   5115        0.360       0.204    0.488         0.0
+   I5 dialog_val_L0_I5/notalk0.2  oracle  0.5      0.971   0.320 0.482   5037        0.443       0.000    0.482         0.0
+model                         run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog_val_L0_I10/notalk0.5    none  NaN      0.450   0.716 0.552  24298        0.824       0.749      NaN         NaN
+  I10 dialog_val_L0_I10/notalk0.5 session  0.3      0.444   0.673 0.535  23127        0.488       0.150    0.542       0.001
+  I10 dialog_val_L0_I10/notalk0.5 session  0.5      0.445   0.690 0.541  23635        0.683       0.293    0.546       0.001
+  I10 dialog_val_L0_I10/notalk0.5 session  0.7      0.446   0.700 0.545  23959        0.805       0.444    0.549       0.000
+  I10 dialog_val_L0_I10/notalk0.5    task  0.5      0.444   0.692 0.541  23779        0.693       0.362    0.548       0.001
+  I10 dialog_val_L0_I10/notalk0.5  oracle  0.5      0.445   0.684 0.539  23460        0.817       0.000    0.545       0.001
+model                        run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I5 dialog_val_L0_I5/notalk0.3    none  NaN      0.949   0.396 0.559   6363        0.499       0.539      NaN         NaN
+   I5 dialog_val_L0_I5/notalk0.3 session  0.3      0.949   0.368 0.531   5925        0.316       0.101    0.531         0.0
+   I5 dialog_val_L0_I5/notalk0.3 session  0.5      0.949   0.378 0.541   6085        0.431       0.194    0.541         0.0
+   I5 dialog_val_L0_I5/notalk0.3 session  0.7      0.949   0.385 0.548   6196        0.486       0.303    0.548         0.0
+   I5 dialog_val_L0_I5/notalk0.3    task  0.5      0.948   0.380 0.543   6116        0.410       0.248    0.543         0.0
+   I5 dialog_val_L0_I5/notalk0.3  oracle  0.5      0.948   0.374 0.536   6012        0.495       0.000    0.537         0.0
+model                            run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I5 dialog-klg_val_L0_I5/notalk0.4    none  NaN      0.633   0.562 0.595  13544        0.667       0.657      NaN         NaN
+   I5 dialog-klg_val_L0_I5/notalk0.4 session  0.3      0.627   0.527 0.573  12820        0.403       0.126    0.578       0.001
+   I5 dialog-klg_val_L0_I5/notalk0.4 session  0.5      0.629   0.541 0.582  13115        0.559       0.248    0.585       0.001
+   I5 dialog-klg_val_L0_I5/notalk0.4 session  0.7      0.630   0.550 0.587  13307        0.651       0.383    0.590       0.000
+   I5 dialog-klg_val_L0_I5/notalk0.4    task  0.5      0.629   0.543 0.583  13183        0.552       0.310    0.587       0.001
+   I5 dialog-klg_val_L0_I5/notalk0.4  oracle  0.5      0.629   0.536 0.578  12997        0.656       0.000    0.582       0.001
+model                         run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+  I10 dialog_val_L0_I10/notalk0.6    none  NaN      0.304   0.854 0.448  42877        0.905       0.884      NaN         NaN
+  I10 dialog_val_L0_I10/notalk0.6 session  0.3      0.300   0.804 0.437  40867        0.534       0.162    0.443       0.001
+  I10 dialog_val_L0_I10/notalk0.6 session  0.5      0.301   0.823 0.441  41707        0.754       0.322    0.445       0.000
+  I10 dialog_val_L0_I10/notalk0.6 session  0.7      0.301   0.835 0.443  42298        0.886       0.514    0.447       0.000
+  I10 dialog_val_L0_I10/notalk0.6    task  0.5      0.300   0.825 0.440  41949        0.757       0.406    0.446       0.000
+  I10 dialog_val_L0_I10/notalk0.6  oracle  0.5      0.301   0.816 0.440  41318        0.901       0.000    0.444       0.001
+model                            run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I5 dialog-klg_val_L0_I5/notalk0.5    none  NaN      0.357   0.728 0.479  31107        0.801       0.762      NaN         NaN
+   I5 dialog-klg_val_L0_I5/notalk0.5 session  0.3      0.352   0.685 0.465  29672        0.485       0.150    0.472       0.001
+   I5 dialog-klg_val_L0_I5/notalk0.5 session  0.5      0.354   0.702 0.471  30298        0.677       0.286    0.475       0.001
+   I5 dialog-klg_val_L0_I5/notalk0.5 session  0.7      0.354   0.712 0.473  30708        0.779       0.436    0.477       0.000
+   I5 dialog-klg_val_L0_I5/notalk0.5    task  0.5      0.353   0.705 0.470  30494        0.671       0.358    0.476       0.001
+   I5 dialog-klg_val_L0_I5/notalk0.5  oracle  0.5      0.353   0.696 0.469  30031        0.793       0.000    0.474       0.001
+model                        run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I5 dialog_val_L0_I5/notalk0.4    none  NaN      0.649   0.539 0.589  12674        0.633       0.657      NaN         NaN
+   I5 dialog_val_L0_I5/notalk0.4 session  0.3      0.646   0.504 0.567  11914        0.389       0.122    0.569       0.001
+   I5 dialog_val_L0_I5/notalk0.4 session  0.5      0.648   0.518 0.576  12183        0.534       0.229    0.576       0.001
+   I5 dialog_val_L0_I5/notalk0.4 session  0.7      0.646   0.526 0.580  12433        0.614       0.371    0.583       0.000
+   I5 dialog_val_L0_I5/notalk0.4    task  0.5      0.644   0.521 0.576  12335        0.525       0.305    0.580       0.001
+   I5 dialog_val_L0_I5/notalk0.4  oracle  0.5      0.647   0.513 0.572  12104        0.627       0.000    0.574       0.001
+model                        run    gate  tau  precision  recall    f1  n_gen  speak_instr  speak_self  rand_f1  rand_f1_sd
+   I5 dialog_val_L0_I5/notalk0.5    none  NaN      0.372   0.709 0.488  29109        0.790       0.766      NaN         NaN
+   I5 dialog_val_L0_I5/notalk0.5 session  0.3      0.369   0.666 0.475  27597        0.461       0.149    0.479       0.001
+   I5 dialog_val_L0_I5/notalk0.5 session  0.5      0.370   0.684 0.480  28242        0.651       0.299    0.483       0.001
+   I5 dialog_val_L0_I5/notalk0.5 session  0.7      0.369   0.694 0.482  28699        0.764       0.450    0.486       0.001
+   I5 dialog_val_L0_I5/notalk0.5    task  0.5      0.368   0.687 0.479  28495        0.658       0.371    0.484       0.000
+   I5 dialog_val_L0_I5/notalk0.5  oracle  0.5      0.369   0.678 0.478  27997        0.782       0.000    0.481       0.001
+saved 228
