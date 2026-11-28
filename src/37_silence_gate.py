@@ -29,6 +29,20 @@ M = acts[acts.kind != "other"].copy()
 M["y"] = (M.kind == "self").astype(int)
 M["dur"] = np.log1p(M.end - M.start); M["t_in"] = np.log1p(M.start); M["k_prev"] = M.groupby("video").cumcount()
 feats, cat = ["verb", "noun", "dur", "t_in", "k_prev"], ["verb", "noun"]
+import os
+CAUSAL = os.environ.get("CAUSAL", "")   # deployable gate, only what is known at onset: "1" onset-only, "2" + person history
+if CAUSAL:
+    M = M.reset_index(drop=True)
+    # duration is only known once the mistake is over -> drop it; add the person's earlier self-fix share
+    # (earlier mistakes in this session that had ENDED before this one started; shrunk to 0.5 with 2 pseudo-counts)
+    psr = np.full(len(M), 0.5); np_ = np.zeros(len(M))
+    for _, g in M.reset_index().groupby("video"):
+        st, en, yy, ix = g.start.values, g.end.values, g.kind.eq("self").values, g.index.values
+        for j in range(len(g)):
+            done = en[:j] < st[j]
+            n = done.sum(); psr[ix[j]] = (yy[:j][done].sum() + 1) / (n + 2); np_[ix[j]] = n
+    M["prev_self"] = psr; M["n_done"] = np.log1p(np_)
+    feats = ["verb", "noun", "t_in", "k_prev"] + (["prev_self", "n_done"] if CAUSAL == "2" else [])
 
 
 def oof(groups):

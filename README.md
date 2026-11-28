@@ -20,6 +20,12 @@ This is an offline study on public egocentric assembly data. No participants wer
 | Synthetic corrections on self-fixed mistakes within 0.5 s of onset | 53% (real instructors 9–12%) | `36_critique_tests.py` |
 | Who will fix a mistake, predicted from the action alone | AUROC 0.72 unseen sessions, 0.64 unseen tasks | `35_selffix_learnability.py` |
 | ProAssist benchmark F1: released model / muted on self-fixed mistakes / muted at random | 0.566 / 0.544 / 0.546 | `37_silence_gate.py`, `38_benchmark_shares.py` |
+| Self-fix-aware score, P(speak \| instructor-fixed) − P(speak \| self-fixed), mean of 38 runs: released / random silencing / our gate (onset-only, `CAUSAL=1`) | 0.01 / 0.01 / 0.28, gate beats random in 38/38 runs; real instructors 0.67. Without 'drop' the gate scores 0.16 (31/38); on unseen tasks 0.19; on unseen tasks without drop 0.01 | `40_selfaware_metric.py` |
+| Who will fix a mistake on an unseen task type, without 'drop': action labels / + the person's history in the session; same on sessions where the instructor both helped and let mistakes go | AUROC 0.64 / 0.79; 0.64 / 0.71 (gain +0.07, CI 0.05–0.10). Pooled leave-task-out AUROC is conservative: a no-skill model scores 0.39 | `43_history_test.py` |
+| Gate with 20% / 40% of action labels scrambled | 0.18 / 0.17 (beats random in 38/38, 37/38 runs) | `40` with `NOISE=0.2/0.4` |
+| Unneeded interruptions per hour (model speaks on a self-fixed mistake): released / random silencing of as many mistakes / our gate | 14.0 / 9.2 / 5.7 (fewer than random in 38/38 runs); in net seconds the gate is no better than random silencing, and every version loses time once an interruption costs ≥ 1 s (saving per spoken mistake 0.44 s) | `41_gate_impact.py` |
+
+Gate numbers use the onset-only predictor (`CAUSAL=1` in `37_silence_gate.py`): the first version also used the mistake's duration, which is only known once it ends. Removing it changed the score from 0.278 to 0.283.
 
 **Negative results, reported as such.**
 - Person history, gaze, pupil and a direct "worth an interruption" detector did not improve on a procedural forecast (`18`, `25`).
@@ -47,8 +53,10 @@ src/         numbered pipeline (run in order from this folder); config.py holds 
   10–16      escalation forecast, gaze, policy, deferral
   17–28      ceiling, cost validation, measured efficacy, break-even, policy tests
   29         video perception test
-  30–39      ProAssist audit, released models, learnability, critique tests, silence gate, matched placebo
-hpc/         Slurm job for the video fine-tune
+  30–44      ProAssist audit, released models, learnability, critique tests, silence gate, matched placebo, self-fix-aware score, impact in seconds, demo export, history test, video self-fix test (44, needs hpc/holo_feats.py)
+tools/       reusable: sas_score.py (score any assistant), selffix_gate.py (the gate), tests — see tools/README.md
+presentation/  endterm deck source (build.py) and the session-replay demo page
+hpc/         Slurm jobs: IMPACT video fine-tune; HoloAssist frozen video features (holo_feats.py)
 results/     tables (csv) and figures behind every number
 prototype/   browser replay interface and the study instrument (the study was never run)
 docs/        data audit, eye-tracking alignment, study protocol, the original plan's README

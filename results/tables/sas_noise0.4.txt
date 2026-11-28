@@ -1,0 +1,92 @@
+predictor AUROC: by session 0.856, by task 0.787
+noise 0.4 predictor AUROC: session 0.742, task 0.675
+I1 dialog-klg_test_L0_I1/notalk0.3 {'none': np.float64(0.038), 'session': np.float64(0.145), 'task': np.float64(0.119), 'oracle': np.float64(0.531), 'random': np.float64(0.036)}
+I1 dialog-klg_val_L0_I1/notalk0.1 {'none': np.float64(-0.021), 'session': np.float64(0.102), 'task': np.float64(0.067), 'oracle': np.float64(0.233), 'random': np.float64(-0.02)}
+I1 dialog-klg_val_L0_I1/notalk0.2 {'none': np.float64(-0.038), 'session': np.float64(0.137), 'task': np.float64(0.076), 'oracle': np.float64(0.421), 'random': np.float64(-0.032)}
+I1 dialog-klg_val_L0_I1/notalk0.3 {'none': np.float64(-0.017), 'session': np.float64(0.159), 'task': np.float64(0.096), 'oracle': np.float64(0.514), 'random': np.float64(-0.016)}
+I1 dialog-klg_val_L0_I1/notalk0.4 {'none': np.float64(0.031), 'session': np.float64(0.219), 'task': np.float64(0.159), 'oracle': np.float64(0.713), 'random': np.float64(0.033)}
+I1 dialog-klg_val_L0_I1/notalk0.5 {'none': np.float64(0.038), 'session': np.float64(0.255), 'task': np.float64(0.166), 'oracle': np.float64(0.843), 'random': np.float64(0.04)}
+I1 dialog_test_L0_I1/notalk0.3 {'none': np.float64(0.039), 'session': np.float64(0.139), 'task': np.float64(0.122), 'oracle': np.float64(0.539), 'random': np.float64(0.04)}
+I1 dialog_val_L0_I1/notalk0.1 {'none': np.float64(-0.042), 'session': np.float64(0.061), 'task': np.float64(0.015), 'oracle': np.float64(0.201), 'random': np.float64(-0.04)}
+I1 dialog_val_L0_I1/notalk0.2 {'none': np.float64(-0.036), 'session': np.float64(0.138), 'task': np.float64(0.069), 'oracle': np.float64(0.448), 'random': np.float64(-0.032)}
+I1 dialog_val_L0_I1/notalk0.3 {'none': np.float64(0.006), 'session': np.float64(0.177), 'task': np.float64(0.109), 'oracle': np.float64(0.539), 'random': np.float64(0.011)}
+I1 dialog_val_L0_I1/notalk0.35 {'none': np.float64(0.024), 'session': np.float64(0.193), 'task': np.float64(0.126), 'oracle': np.float64(0.61), 'random': np.float64(0.026)}
+I1 dialog_val_L0_I1/notalk0.4 {'none': np.float64(-0.038), 'session': np.float64(0.193), 'task': np.float64(0.108), 'oracle': np.float64(0.728), 'random': np.float64(-0.035)}
+I10 dialog-klg_test_L0_I10/notalk0.4 {'none': np.float64(0.01), 'session': np.float64(0.117), 'task': np.float64(0.094), 'oracle': np.float64(0.718), 'random': np.float64(0.008)}
+I10 dialog-klg_val_L0_I10/notalk0.2 {'none': np.float64(-0.023), 'session': np.float64(0.155), 'task': np.float64(0.081), 'oracle': np.float64(0.451), 'random': np.float64(-0.019)}
+I10 dialog-klg_val_L0_I10/notalk0.3 {'none': np.float64(0.007), 'session': np.float64(0.169), 'task': np.float64(0.103), 'oracle': np.float64(0.562), 'random': np.float64(0.009)}
+I10 dialog-klg_val_L0_I10/notalk0.4 {'none': np.float64(0.044), 'session': np.float64(0.231), 'task': np.float64(0.157), 'oracle': np.float64(0.713), 'random': np.float64(0.048)}
+I10 dialog-klg_val_L0_I10/notalk0.5 {'none': np.float64(0.053), 'session': np.float64(0.264), 'task': np.float64(0.171), 'oracle': np.float64(0.846), 'random': np.float64(0.056)}
+I10 dialog_test_L0_I10/notalk0.4 {'none': np.float64(0.009), 'session': np.float64(0.133), 'task': np.float64(0.109), 'oracle': np.float64(0.678), 'random': np.float64(0.012)}
+I10 dialog_val_L0_I10/notalk0.1 {'none': np.float64(-0.013), 'session': np.float64(0.118), 'task': np.float64(0.064), 'oracle': np.float64(0.295), 'random': np.float64(-0.012)}
+I10 dialog_val_L0_I10/notalk0.2 {'none': np.float64(-0.029), 'session': np.float64(0.131), 'task': np.float64(0.072), 'oracle': np.float64(0.461), 'random': np.float64(-0.025)}
+I10 dialog_val_L0_I10/notalk0.3 {'none': np.float64(-0.015), 'session': np.float64(0.159), 'task': np.float64(0.093), 'oracle': np.float64(0.533), 'random': np.float64(-0.011)}
+I10 dialog_val_L0_I10/notalk0.4 {'none': np.float64(0.004), 'session': np.float64(0.256), 'task': np.float64(0.166), 'oracle': np.float64(0.859), 'random': np.float64(0.007)}
+I10 dialog_val_L0_I10/notalk0.4 {'none': np.float64(0.007), 'session': np.float64(0.256), 'task': np.float64(0.166), 'oracle': np.float64(0.854), 'random': np.float64(0.009)}
+I10 dialog_val_L0_I10/notalk0.4 {'none': np.float64(0.036), 'session': np.float64(0.211), 'task': np.float64(0.127), 'oracle': np.float64(0.687), 'random': np.float64(0.038)}
+I10 dialog_val_L0_I10/notalk0.4 {'none': np.float64(0.035), 'session': np.float64(0.216), 'task': np.float64(0.14), 'oracle': np.float64(0.702), 'random': np.float64(0.039)}
+I10 dialog_val_L0_I10/notalk0.5 {'none': np.float64(0.075), 'session': np.float64(0.252), 'task': np.float64(0.173), 'oracle': np.float64(0.817), 'random': np.float64(0.078)}
+I10 dialog_val_L0_I10/notalk0.6 {'none': np.float64(0.022), 'session': np.float64(0.257), 'task': np.float64(0.166), 'oracle': np.float64(0.901), 'random': np.float64(0.021)}
+I5 dialog-klg_test_L0_I5/notalk0.3 {'none': np.float64(0.02), 'session': np.float64(0.124), 'task': np.float64(0.104), 'oracle': np.float64(0.527), 'random': np.float64(0.021)}
+I5 dialog-klg_val_L0_I5/notalk0.2 {'none': np.float64(-0.001), 'session': np.float64(0.147), 'task': np.float64(0.098), 'oracle': np.float64(0.443), 'random': np.float64(0.002)}
+I5 dialog-klg_val_L0_I5/notalk0.3 {'none': np.float64(0.002), 'session': np.float64(0.16), 'task': np.float64(0.107), 'oracle': np.float64(0.512), 'random': np.float64(0.002)}
+I5 dialog-klg_val_L0_I5/notalk0.4 {'none': np.float64(0.01), 'session': np.float64(0.19), 'task': np.float64(0.131), 'oracle': np.float64(0.656), 'random': np.float64(0.013)}
+I5 dialog-klg_val_L0_I5/notalk0.5 {'none': np.float64(0.039), 'session': np.float64(0.246), 'task': np.float64(0.157), 'oracle': np.float64(0.793), 'random': np.float64(0.039)}
+I5 dialog_test_L0_I5/notalk0.3 {'none': np.float64(0.04), 'session': np.float64(0.131), 'task': np.float64(0.108), 'oracle': np.float64(0.525), 'random': np.float64(0.041)}
+I5 dialog_val_L0_I5/notalk0.1 {'none': np.float64(-0.019), 'session': np.float64(0.096), 'task': np.float64(0.057), 'oracle': np.float64(0.253), 'random': np.float64(-0.017)}
+I5 dialog_val_L0_I5/notalk0.2 {'none': np.float64(-0.014), 'session': np.float64(0.128), 'task': np.float64(0.076), 'oracle': np.float64(0.443), 'random': np.float64(-0.012)}
+I5 dialog_val_L0_I5/notalk0.3 {'none': np.float64(-0.04), 'session': np.float64(0.129), 'task': np.float64(0.065), 'oracle': np.float64(0.495), 'random': np.float64(-0.036)}
+I5 dialog_val_L0_I5/notalk0.4 {'none': np.float64(-0.024), 'session': np.float64(0.163), 'task': np.float64(0.09), 'oracle': np.float64(0.627), 'random': np.float64(-0.02)}
+I5 dialog_val_L0_I5/notalk0.5 {'none': np.float64(0.025), 'session': np.float64(0.227), 'task': np.float64(0.147), 'oracle': np.float64(0.782), 'random': np.float64(0.026)}
+
+mean over runs:
+             f1   help  intrude    sas
+cond                                 
+none     0.514  0.598    0.591  0.006
+oracle   0.497  0.591    0.000  0.591
+random     NaN  0.588    0.579  0.009
+session  0.499  0.448    0.275  0.173
+task     0.499  0.414    0.302  0.112
+
+Q1 gate - random SAS, CI excludes 0 in 38 / 38 runs
+model                              run  diff_gate_random    lo    hi  sas_none_lo  sas_none_hi
+   I1  dialog-klg_test_L0_I1/notalk0.3             0.109 0.043 0.177       -0.027        0.105
+   I1   dialog-klg_val_L0_I1/notalk0.1             0.126 0.064 0.199       -0.134        0.071
+   I1   dialog-klg_val_L0_I1/notalk0.2             0.171 0.101 0.249       -0.144        0.044
+   I1   dialog-klg_val_L0_I1/notalk0.3             0.178 0.103 0.264       -0.101        0.053
+   I1   dialog-klg_val_L0_I1/notalk0.4             0.188 0.100 0.291       -0.063        0.119
+   I1   dialog-klg_val_L0_I1/notalk0.5             0.217 0.128 0.311       -0.052        0.125
+   I1      dialog_test_L0_I1/notalk0.3             0.100 0.036 0.166       -0.030        0.108
+   I1       dialog_val_L0_I1/notalk0.1             0.102 0.051 0.158       -0.122        0.021
+   I1       dialog_val_L0_I1/notalk0.2             0.170 0.093 0.261       -0.142        0.048
+   I1       dialog_val_L0_I1/notalk0.3             0.169 0.094 0.255       -0.083        0.081
+   I1      dialog_val_L0_I1/notalk0.35             0.171 0.092 0.258       -0.074        0.103
+   I1       dialog_val_L0_I1/notalk0.4             0.230 0.129 0.334       -0.129        0.060
+  I10 dialog-klg_test_L0_I10/notalk0.4             0.109 0.035 0.181       -0.062        0.093
+  I10  dialog-klg_val_L0_I10/notalk0.2             0.176 0.106 0.253       -0.123        0.069
+  I10  dialog-klg_val_L0_I10/notalk0.3             0.164 0.088 0.240       -0.070        0.070
+  I10  dialog-klg_val_L0_I10/notalk0.4             0.186 0.098 0.272       -0.046        0.128
+  I10  dialog-klg_val_L0_I10/notalk0.5             0.210 0.121 0.305       -0.028        0.141
+  I10     dialog_test_L0_I10/notalk0.4             0.121 0.053 0.189       -0.064        0.094
+  I10      dialog_val_L0_I10/notalk0.1             0.133 0.074 0.201       -0.110        0.068
+  I10      dialog_val_L0_I10/notalk0.2             0.156 0.095 0.230       -0.109        0.039
+  I10      dialog_val_L0_I10/notalk0.3             0.172 0.101 0.250       -0.088        0.049
+  I10      dialog_val_L0_I10/notalk0.4             0.249 0.148 0.345       -0.042        0.060
+  I10      dialog_val_L0_I10/notalk0.4             0.247 0.147 0.345       -0.041        0.065
+  I10      dialog_val_L0_I10/notalk0.4             0.174 0.095 0.262       -0.049        0.120
+  I10      dialog_val_L0_I10/notalk0.4             0.179 0.098 0.271       -0.044        0.107
+  I10      dialog_val_L0_I10/notalk0.5             0.179 0.079 0.282       -0.021        0.172
+  I10      dialog_val_L0_I10/notalk0.6             0.239 0.135 0.358       -0.043        0.080
+   I5  dialog-klg_test_L0_I5/notalk0.3             0.105 0.042 0.173       -0.048        0.082
+   I5   dialog-klg_val_L0_I5/notalk0.2             0.149 0.078 0.240       -0.094        0.069
+   I5   dialog-klg_val_L0_I5/notalk0.3             0.160 0.079 0.246       -0.095        0.085
+   I5   dialog-klg_val_L0_I5/notalk0.4             0.179 0.098 0.262       -0.074        0.083
+   I5   dialog-klg_val_L0_I5/notalk0.5             0.212 0.118 0.311       -0.069        0.137
+   I5      dialog_test_L0_I5/notalk0.3             0.090 0.027 0.152       -0.027        0.104
+   I5       dialog_val_L0_I5/notalk0.1             0.117 0.052 0.191       -0.139        0.074
+   I5       dialog_val_L0_I5/notalk0.2             0.141 0.071 0.223       -0.108        0.056
+   I5       dialog_val_L0_I5/notalk0.3             0.167 0.092 0.248       -0.118        0.028
+   I5       dialog_val_L0_I5/notalk0.4             0.184 0.108 0.269       -0.104        0.060
+   I5       dialog_val_L0_I5/notalk0.5             0.206 0.113 0.302       -0.060        0.105
+
+Q2 Spearman(F1, SAS) across runs, released models: 0.26 (p 0.139)

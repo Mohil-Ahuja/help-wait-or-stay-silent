@@ -1,0 +1,266 @@
+
+<div class="frame"><section class="slide" id="s1" data-title="Cover">
+  <div class="tag"><span class="dot"></span><b>DS4101 · Human-Technology Interaction</b> · Endterm</div>
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:56px; gap:40px;">
+    <h1>Help, Wait,<br>or Stay Silent?</h1>
+    <div style="display:flex; flex-direction:column; gap:22px; padding-bottom:8px;">
+      <p class="cover-sub">When a worker makes an assembly mistake, should an AI assistant say anything at all? And what are today’s assistants taught to do?</p>
+      <div class="choices"><span>Speak now</span><span>Wait</span><span class="on">Stay silent</span></div>
+    </div>
+  </div>
+  <svg viewBox="0 0 1448 300" width="1448" height="300" style="margin-top:46px; overflow:visible" role="img" aria-label="Timeline of one error: normal actions, the error starts, the assistant must decide within the first second, the error runs on and is followed by rework.">
+    <line x1="0" y1="120" x2="1448" y2="120" class="s-rule" stroke-width="2"/>
+    <g class="draw">
+      <rect x="0" y="96" width="150" height="48" class="f-rule"/><rect x="158" y="96" width="96" height="48" class="f-rule"/><rect x="262" y="96" width="190" height="48" class="f-rule"/><rect x="460" y="96" width="120" height="48" class="f-rule"/>
+    </g>
+    <rect x="588" y="96" width="250" height="48" class="f-err draw d2"/>
+    <rect x="846" y="96" width="300" height="48" class="f-errw draw d3"/>
+    <rect x="846" y="96" width="300" height="48" fill="none" class="s-err" stroke-width="2" stroke-dasharray="6 6"/>
+    <g class="draw d4"><rect x="1154" y="96" width="140" height="48" class="f-rule"/><rect x="1302" y="96" width="146" height="48" class="f-rule"/></g>
+    <rect x="588" y="70" width="125" height="100" class="f-sigw"/>
+    <line x1="588" y1="40" x2="588" y2="200" class="s-sig pulse" stroke-width="4"/>
+    <line x1="713" y1="62" x2="713" y2="178" class="s-sig" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="588" y="28" class="t-sig" font-size="17" font-weight="600" letter-spacing="2">ERROR ONSET</text>
+    <text x="0" y="78" class="t-ink3" font-size="15" letter-spacing="1.5">NORMAL ACTIONS</text>
+    <text x="722" y="80" class="t-err" font-size="15" letter-spacing="1.5">ANOMALY</text>
+    <text x="856" y="80" class="t-err" font-size="15" letter-spacing="1.5">REWORK, IF NEEDED</text>
+    <line x1="588" y1="222" x2="713" y2="222" class="s-ink" stroke-width="2"/><line x1="588" y1="214" x2="588" y2="230" class="s-ink" stroke-width="2"/><line x1="713" y1="214" x2="713" y2="230" class="s-ink" stroke-width="2"/>
+    <text x="588" y="256" class="t-ink" font-size="17" font-weight="600">FIRST 1 s: DECIDE HERE</text>
+    <text x="588" y="280" class="t-ink3" font-size="15">half of all errors are over within 2 s</text>
+    <text x="1448" y="256" text-anchor="end" class="t-ink3" font-size="15">IMPACT v1.1 · 933 errors · 13 people · 7.7 h</text>
+  </svg>
+  <div class="titleblock"><div>Team<b>Jatin Sharma · Mohil Ahuja · Vaibhav Dabas</b></div><div>Date<b>Dec 2026</b></div><div>Sheet<b>01 / 10</b></div></div>
+  <aside class="notes">When a worker makes an assembly mistake, should an AI assistant speak now, wait, or say nothing? The line is one real error, drawn to scale: half of all errors are over within two seconds. We answer the question from public data, then ask what today's assistants are actually taught to do, and we end with a metric and a fix. Fifteen seconds here.</aside>
+</section></div>
+
+<div class="frame"><section class="slide" id="s2" data-title="Problem and literature">
+  <div class="tag"><span class="dot"></span><b>Problem statement &amp; literature</b> · The gap</div>
+  <h2>Assistants can spot mistakes. Nobody checks whether speaking up is worth it.</h2>
+  <table class="t compact" style="margin-top:34px;">
+    <tr><th style="width:24%">Line of work</th><th style="width:40%">What it shows</th><th>What it leaves open → what we add</th></tr>
+    <tr><td>Mistake detection</td><td>Vision models find assembly mistakes (Assembly101, HoloAssist)</td><td>What a mistake costs, and whether a word would change it → <b>we measure both</b></td></tr>
+    <tr><td>Guidance in the field</td><td>Always-on guidance made expert assemblers <b>worse</b> (Funk et al. 2017)</td><td>When help pays, for whom → <b>a break-even rule</b></td></tr>
+    <tr><td>Interruption science</td><td>One interruption costs 0.46–5.6 s (Iqbal &amp; Bailey 2006; Edwards et al. 2019)</td><td>Never combined with error cost and help efficacy → <b>we do</b></td></tr>
+    <tr><td>Proactive assistants</td><td>ProAssist trains on synthetic dialogues; FLUID: most of its talk is unneeded</td><td>Where the habit comes from, and if the benchmark sees it → <b>audit + metric + gate</b></td></tr>
+  </table>
+  <div class="grid" style="grid-template-columns: 1fr 1fr; gap:36px; margin-top:30px;">
+    <p class="body" style="font-size:21px;"><b>Applications.</b> AR and voice assistants on factory floors, in labs and repair work, where a wrong interruption costs time and trust.</p>
+    <p class="body" style="font-size:21px;"><b>Who uses our results.</b> People who build assistant training data and benchmarks, and teams deploying assistants to skilled workers.</p>
+  </div>
+  <p class="src">Sener et al. 2022 · Wang et al. 2023 · Funk et al. 2017 · Iqbal &amp; Bailey CHI 2006 · Edwards et al. 2019 · Zhang et al. EMNLP 2025 (ProAssist) · Zhao et al. 2026 (FLUID)</p>
+  <div class="titleblock"><div>Section<b>Problem</b></div><div>Sheet<b>02 / 10</b></div></div>
+  <aside class="notes">The literature gives us four pieces that were never put together. Vision research detects assembly mistakes. Field work shows that always-on guidance can make experts worse. Interruption science measures what an interruption costs. And proactive assistants like ProAssist are now trained to speak up during tasks; FLUID, two weeks ago, showed most of ProAssist's talk is not needed. What nobody did: measure what a mistake costs, what help achieves, and combine them with the cost of interrupting. And nobody asked where an assistant's habit of talking comes from, or whether the benchmarks can see it. That is our project.</aside>
+</section></div>
+
+<div class="frame"><section class="slide" id="s3" data-title="Data">
+  <div class="tag"><span class="dot"></span><b>Data &amp; method</b> · Four public sources</div>
+  <h2>Offline study on four public datasets, no new participants</h2>
+  <div class="ds">
+    <div class="panel"><p class="label">IMPACT · main</p><p class="num">933</p><p class="body">errors in 112 trials · 13 people (4 experts) · 7.7 h. <b>Nobody was helped</b>, so each error’s natural cost is visible</p></div>
+    <div class="panel"><p class="label">Assembly101 · replication</p><p class="num">328</p><p class="body">toy-assembly sequences · 48 people · 22 h · mistakes labelled</p></div>
+    <div class="panel"><p class="label">HoloAssist · real help</p><p class="num">7,113</p><p class="body">mistakes with <b>who fixed it</b>: person alone 3,061, instructor 4,052 · 1,758 sessions</p></div>
+    <div class="panel sig"><p class="label">ProAssist · audited</p><p class="num">1,630</p><p class="body">synthetic training dialogues (121 h) + <b>38 runs</b> of the 3 released models</p></div>
+  </div>
+  <div class="pipe">
+    <div><p class="k">Natural cost</p><p class="s">error + rework</p></div>
+    <div><p class="k">Measured help</p><p class="s">28% removed</p></div>
+    <div><p class="k">Break-even rule</p><p class="s">when speaking pays</p></div>
+    <div class="new"><p class="k">Audit</p><p class="s">training data vs instructors</p></div>
+    <div class="live"><p class="k">Metric + gate</p><p class="s">score and fix</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns: 1fr 1fr; margin-top:28px; gap:40px;">
+    <p class="body" style="font-size:20px;"><b>Rigour.</b> Every model is tested on unseen people, sessions or tasks. Intervals resample people or videos, not errors. Pass bars written before each test; failed tests reported.</p>
+    <p class="body" style="font-size:20px;"><b>Ethics.</b> Public, anonymised data under their licences (CC BY-NC-SA, CC BY-NC, CDLA-Permissive). No one recruited. Code public.</p>
+  </div>
+  <p class="src">Wen et al. 2026 (IMPACT) · Sener et al. 2022 (Assembly101) · Wang et al. 2023 (HoloAssist) · Zhang et al. 2025 (ProAssist) · github.com/Mohil-Ahuja/help-wait-or-stay-silent</p>
+  <div class="titleblock"><div>Section<b>Data</b></div><div>Sheet<b>03 / 10</b></div></div>
+  <aside class="notes">Four public datasets. IMPACT is the core: 933 errors from 13 people where nobody was ever helped, so we can see what each error costs on its own. Assembly101 replicates it. HoloAssist has real instructors, and for 7,113 mistakes it records who fixed it: the person alone or the instructor. ProAssist is the system we audit: 1,630 synthetic training dialogues and 38 evaluation runs of its three released models. The pipeline goes from natural cost, to measured help, to a rule for when speaking pays, then the audit, and finally a metric and a fix. Every model is tested on unseen people or sessions, and every pass bar was written down before the test ran.</aside>
+</section></div>
+
+<div class="frame"><section class="slide" id="s4" data-title="Analysis 1: help rarely pays">
+  <div class="tag"><span class="dot"></span><b>Analysis</b> · 1 · When does help pay?</div>
+  <h2>Little to save, and real help removes only a quarter of it</h2>
+  <div style="display:grid; grid-template-columns: 380px 1fr; gap:44px; margin-top:34px;">
+    <div style="display:flex; flex-direction:column; gap:24px;">
+      <div class="panel sig kv"><p class="label">Help efficacy</p><p class="num" style="font-size:84px;">28%</p><p class="body" style="font-size:20px;">of the remaining mistake removed by a live instructor (95% CI 23–33%). n = 2,148</p></div>
+      <div class="panel kv"><p class="label">Most a perfect assistant could save</p><p class="num" style="font-size:84px;">18%</p><p class="body" style="font-size:20px;">of task time on IMPACT (CI 11–25%); experts 4%, Assembly101 10%</p></div>
+    </div>
+    <div style="min-width:0;">
+      <h3>So speaking on every error pays only if one interruption costs less than…</h3>
+      <p class="small" style="margin-top:8px;">break-even = efficacy × mean saving per error</p>
+      <svg viewBox="0 0 1020 420" width="1020" height="420" style="margin-top:12px;" role="img" aria-label="Break-even interruption cost: experts 0.6 seconds, practised novices 0.9, novices on a new variant 1.7, Assembly101 2.8. Measured interruption costs range from 0.46 to 1.7 seconds on desktop tasks and 3.6 to 5.6 seconds on voice-assistant tasks.">
+        <rect x="290" y="0" width="161" height="330" class="f-sigw"/>
+        <text x="370" y="22" text-anchor="middle" class="t-sig" font-size="14" font-weight="600" letter-spacing="1">DESKTOP TASKS</text>
+        <line x1="703" y1="0" x2="703" y2="330" class="s-err" stroke-width="2" stroke-dasharray="5 5"/>
+        <line x1="953" y1="0" x2="953" y2="330" class="s-err" stroke-width="2" stroke-dasharray="5 5"/>
+        <text x="828" y="22" text-anchor="middle" class="t-err" font-size="14" font-weight="600" letter-spacing="1">VOICE TASKS</text>
+        <g font-size="19" class="t-ink">
+          <text x="0" y="78">Experts</text><text x="0" y="148">Novices, practised</text><text x="0" y="218">Novices, new variant</text><text x="0" y="288">Assembly101</text>
+        </g>
+        <rect x="230" y="54" width="75" height="34" class="f-ink3"/><text x="315" y="78" class="t-ink" font-size="20" font-weight="600">0.6 s</text>
+        <rect x="230" y="124" width="124" height="34" class="f-cool"/><text x="364" y="148" class="t-ink" font-size="20" font-weight="600">0.9 s</text>
+        <rect x="230" y="194" width="217" height="34" class="f-sig"/><text x="457" y="218" class="t-ink" font-size="20" font-weight="600">1.7 s</text>
+        <rect x="230" y="264" width="365" height="34" class="f-ink"/><text x="605" y="288" class="t-ink" font-size="20" font-weight="600">2.8 s</text>
+        <line x1="230" y1="330" x2="1010" y2="330" class="s-ink" stroke-width="2"/>
+        <g font-size="15" text-anchor="middle" class="t-ink3">
+          <line x1="230" y1="330" x2="230" y2="340" class="s-ink"/><text x="230" y="360">0</text>
+          <line x1="290" y1="330" x2="290" y2="340" class="s-ink"/><text x="290" y="360">0.46</text>
+          <line x1="360" y1="330" x2="360" y2="340" class="s-ink"/><text x="360" y="360">1.0</text>
+          <line x1="451" y1="330" x2="451" y2="340" class="s-ink"/><text x="451" y="360">1.7</text>
+          <line x1="620" y1="330" x2="620" y2="340" class="s-ink"/><text x="620" y="360">3</text>
+          <line x1="703" y1="330" x2="703" y2="340" class="s-ink"/><text x="703" y="380">3.64</text>
+          <line x1="880" y1="330" x2="880" y2="340" class="s-ink"/><text x="880" y="360">5</text>
+          <line x1="953" y1="330" x2="953" y2="340" class="s-ink"/><text x="953" y="380">5.56</text>
+        </g>
+        <text x="230" y="412" class="t-ink3" font-size="14" letter-spacing="1">SECONDS · SHADED AND DASHED = MEASURED COST OF ONE INTERRUPTION</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">Wang et al. 2023 (HoloAssist) · Iqbal &amp; Bailey CHI 2006 (0.46 / 1.0 / 1.7 s) · Edwards et al. 2019 (3.64 / 5.56 s) · efficacy matched on task and time already elapsed</p>
+  <div class="titleblock"><div>Section<b>Analysis 1</b></div><div>Sheet<b>04 / 10</b></div></div>
+  <aside class="notes">First analysis: help rarely pays. A perfect assistant that erased every error would save at most 18% of task time, 4% for experts. Real help is partial: a live instructor removes 28% of what is left of a mistake. Combine the two and you get a break-even rule: speaking on every error pays only if one interruption costs less than 0.6 seconds for experts, 1.7 for novices on something new. Measured interruptions cost half a second to five and a half seconds. So help pays only for novices facing something new, and essentially never for experts. A good assistant mostly stays silent.</aside>
+</section></div>
+
+<div class="frame"><section class="slide" id="s5" data-title="Analysis 2: taught to interrupt">
+  <div class="tag"><span class="dot"></span><b>Analysis</b> · 2 · What are assistants taught?</div>
+  <h2>Training data corrects the mistakes real instructors leave alone</h2>
+  <div style="display:grid; grid-template-columns: 760px 1fr; gap:40px; margin-top:20px;">
+    <svg viewBox="0 0 820 450" width="760" height="417" role="img" aria-label="Share of mistakes that get a correction. Person fixed it alone: real instructors 3%, synthetic training data 34%. Instructor had to fix it: real instructors 78%, synthetic training data 33%.">
+      <text x="0" y="18" class="t-ink3" font-size="15" letter-spacing="1.2">SHARE OF MISTAKES THAT GET A CORRECTION · HOLOASSIST</text>
+      <rect x="0" y="36" width="18" height="18" class="f-ink"/><text x="28" y="51" class="t-ink" font-size="16">Real instructors</text>
+      <rect x="210" y="36" width="18" height="18" class="f-err"/><text x="238" y="51" class="t-ink" font-size="16">Synthetic training data (ProAssist)</text>
+      <line x1="60" y1="390" x2="800" y2="390" class="s-ink" stroke-width="2"/>
+      <g font-size="13" class="t-ink3" text-anchor="end"><text x="52" y="394">0</text><text x="52" y="244">50%</text><text x="52" y="94">100%</text></g>
+      <line x1="60" y1="240" x2="800" y2="240" class="s-rule" stroke-dasharray="3 5"/>
+      <line x1="60" y1="90" x2="800" y2="90" class="s-rule" stroke-dasharray="3 5"/>
+      <rect x="110" y="381" width="120" height="9" class="f-ink"/><text x="170" y="370" text-anchor="middle" class="t-ink" font-size="24" font-weight="700">3%</text>
+      <rect x="250" y="288" width="120" height="102" class="f-err"/><text x="310" y="277" text-anchor="middle" class="t-err" font-size="24" font-weight="700">34%</text>
+      <rect x="470" y="156" width="120" height="234" class="f-ink"/><text x="530" y="145" text-anchor="middle" class="t-ink" font-size="24" font-weight="700">78%</text>
+      <rect x="610" y="291" width="120" height="99" class="f-err"/><text x="670" y="280" text-anchor="middle" class="t-err" font-size="24" font-weight="700">33%</text>
+      <g font-size="17" class="t-ink" text-anchor="middle"><text x="240" y="418">Person fixed it alone</text><text x="600" y="418">Instructor had to fix it</text></g>
+      <g font-size="13" class="t-ink3" text-anchor="middle"><text x="240" y="438">n = 3,061</text><text x="600" y="438">n = 4,052</text></g>
+    </svg>
+    <div style="display:flex; flex-direction:column; gap:14px; min-width:0;">
+      <div class="panel kv" style="padding:16px 22px;"><p class="label">No selectivity</p><p class="body" style="font-size:20px;">Gap −0.01 (CI −0.03 to 0.01) vs +0.75 for instructors. Holds in 9 checks and on Assembly101.</p></div>
+      <div class="panel kv" style="padding:16px 22px; border-color:var(--err);"><p class="label err">Impossible timing</p><p class="body" style="font-size:20px;">53% of its corrections on self-fixed mistakes come within 0.5 s: the generator read the label. Real: 9–12%.</p></div>
+      <div class="panel kv" style="padding:16px 22px; border-color:var(--cool);"><p class="label cool">The benchmark is blind</p><p class="body" style="font-size:20px;">Silencing the model where people fix it alone: F1 0.566 → 0.544. Silencing at random: 0.546.</p></div>
+      <div class="panel kv" style="padding:14px 22px; border-style:dashed;"><p class="label">vs FLUID (Nov 2026)</p><p class="body" style="font-size:18px; line-height:1.35;">They show ProAssist’s talk is mostly unneeded (5% vs 83%). We show where it comes from and that the benchmark can’t see it.</p></div>
+    </div>
+  </div>
+  <p class="src">ProAssist: Zhang et al., EMNLP 2025 · HoloAssist: Wang et al. 2023 · FLUID: Zhao et al. 2026 · window = mistake + 3 s · bootstrap over videos</p>
+  <div class="titleblock"><div>Section<b>Analysis 2</b></div><div>Sheet<b>05 / 10</b></div></div>
+  <aside class="notes">Second analysis. If a good assistant mostly stays silent, what are today's assistants taught? ProAssist trains on dialogues a language model wrote from HoloAssist. HoloAssist also tells us who fixed each mistake. Real instructors correct 78% of the mistakes they had to fix and only 3% of those people fix alone. The training data corrects both at about a third, no difference. Half its corrections on self-fixed mistakes arrive within half a second, which no real assistant could do: the generator read the answer. And the benchmark can't see any of it: a model silenced exactly where people fix it alone scores the same as one silenced at random. FLUID agrees most of this talk is unneeded; we add where it comes from and that the benchmark is blind. One limit: the released models barely detect mistakes, so we don't claim they learned the habit from the data.</aside>
+</section></div>
+
+<div class="frame"><section class="slide" id="s6" data-title="Performance metric">
+  <div class="tag"><span class="dot"></span><b>Performance metric</b> · A score that can see silence</div>
+  <h2>Same benchmark score, very different behaviour: our metric tells them apart</h2>
+  <div style="display:grid; grid-template-columns: 1180px 1fr; gap:24px; margin-top:26px;">
+    <div style="min-width:0;">{{strip}}</div>
+    <div style="display:flex; flex-direction:column; gap:14px; min-width:0;">
+      <div class="panel sig kv" style="padding:16px 18px;"><p class="label">Pass bar, set first</p><p class="body" style="font-size:18px;">Gate beats random: <b>38 / 38 runs</b>, CI &gt; 0. Main run +0.19 (0.12–0.27).</p></div>
+      <div class="panel kv" style="padding:16px 18px;"><p class="label">Released models</p><p class="body" style="font-size:18px;">All ≈ 0: none can tell who needs help.</p></div>
+    </div>
+  </div>
+  <p class="body" style="font-size:20px; margin-top:6px; max-width:1380px;"><b>Score</b> = how often it speaks when the instructor had to step in − how often it speaks when the person fixed it alone. Talking always and never talking both score 0.</p>
+  <p class="src">38 HoloAssist runs of ProAssist I1 / I5 / I10 · gate = logistic on action, object, time in session, earlier mistakes (onset only), out-of-fold by session, τ = 0.5 · instructors: any speech, all 1,393 sessions · random = same number of utterances removed, 50 draws · src/40_selfaware_metric.py</p>
+  <div class="titleblock"><div>Section<b>Metric</b></div><div>Sheet<b>06 / 10</b></div></div>
+  <aside class="notes">So we built a metric that can see this. The score is simple: how often the assistant speaks on mistakes where the instructor had to step in, minus how often it speaks on mistakes the person fixed alone. An assistant that always talks scores zero, and so does one that never talks. Each dot is one of the 38 released runs. The released models and random muting sit at zero. Our gate, a small classifier that predicts at the moment a mistake starts whether the person will fix it alone, lifts every run to about 0.28. Given the true labels it reaches 0.59; real instructors, counting everything they say the same way, score 0.67. And look at the right column: the benchmark F1 is almost the same for all of them. The pass bar we wrote down before running was that the gate beats random silencing with a confidence interval above zero; it does in all 38 runs.</aside>
+</section></div>
+
+<div class="frame"><section class="slide" id="s7" data-title="Deployability">
+  <div class="tag"><span class="dot"></span><b>Deployability</b> · Does the fix survive real conditions?</div>
+  <h2>A plug-in gate that degrades gracefully</h2>
+  <div style="display:grid; grid-template-columns: 820px 1fr; gap:44px; margin-top:30px;">
+    <div style="min-width:0;">{{robust}}</div>
+    <div style="display:flex; flex-direction:column; gap:16px; min-width:0;">
+      <div class="panel kv" style="padding:18px 22px;"><p class="label">What it needs at run time</p><p class="body" style="font-size:20px;">Only what is known when a mistake starts: the action (“drop screw”) from any recogniser, time in session, earlier mistakes. A logistic model: microseconds, no GPU.</p></div>
+      <div class="panel kv" style="padding:18px 22px;"><p class="label">Wraps any assistant</p><p class="body" style="font-size:20px;">It only mutes speech during a mistake the person is likely to fix. Benchmark F1 stays at 0.50 (vs 0.51).</p></div>
+      <div class="panel kv" style="padding:18px 22px; border-color:var(--err);"><p class="label err">Weak spot</p><p class="body" style="font-size:20px;">New task types without the easy “drop” case: <b>0.01</b>. Adding what the person did on earlier mistakes lifts it to <b>0.18</b> (beats random 37 / 38), partly by learning the instructor’s habit.</p></div>
+    </div>
+  </div>
+  <p class="src">Mislabelling: verb and noun replaced at random, in training and test · unseen tasks: leave-task-out folds · means of 38 runs · gate beats random (CI &gt; 0): 38 / 38 runs clean, 38 / 38 at 20% and 37 / 38 at 40% mislabelling, 31 / 38 without drop · with history (earlier self-fix share in the session) unseen tasks without drop 37 / 38 · src/43_history_test.py</p>
+  <div class="titleblock"><div>Section<b>Deployability</b></div><div>Sheet<b>07 / 10</b></div></div>
+  <aside class="notes">Would the gate survive outside a benchmark? In real use, the action would come from a recogniser that makes mistakes, not from human labels. So we scrambled 20% and then 40% of the action labels: the gate's score drops from 0.28 to 0.18 and 0.17, but still beats random silencing in 38 and 37 of the 38 runs. Without the easy 'drop' case it keeps 0.16, beating random in 31 of 38 runs. On task types it has never seen, it holds at 0.19. The weak spot is new tasks without drop: 0.01, no better than random. One fix works: let the gate also see how this person did on their earlier mistakes. That lifts it to 0.18. Part of that is learning the instructor's habit, but on sessions where the instructor both helped and let mistakes go, history still adds 0.07 AUROC on new tasks. It uses only what is known when the mistake starts, not how long it will last. It is cheap: a logistic model, no GPU, and it can wrap any assistant because it only mutes speech. Honest caveat: random scrambling is gentler than a real recogniser, which confuses similar actions.</aside>
+</section></div>
+
+<div class="frame"><section class="slide" id="s8" data-title="Impact">
+  <div class="tag"><span class="dot"></span><b>Impact</b> · In seconds and in interruptions</div>
+  <h2>The gate interrupts the right people. Saving time means saying less.</h2>
+  <div style="display:grid; grid-template-columns: 700px 1fr; gap:48px; margin-top:30px;">
+    <div style="min-width:0;">{{unneeded}}</div>
+    <div style="min-width:0;">
+      <p class="label" style="margin-bottom:10px;">Net seconds per hour of work</p>
+      <table class="t compact">
+        <tr><th style="width:40%">Interruption costs</th><th>0.46 s</th><th>1.7 s</th><th>5.56 s</th></tr>
+        <tr><td>Released model</td><td class="m">−0.3</td><td class="m">−42</td><td class="m">−171</td></tr>
+        <tr><td>Random, same no. of mistakes</td><td class="m">−0.2</td><td class="m">−27</td><td class="m">−110</td></tr>
+        <tr><td><b>Our gate</b></td><td class="m">−0.1</td><td class="m">−28</td><td class="m">−116</td></tr>
+        <tr><td>Gate, true labels</td><td class="m">+0.5</td><td class="m">−23</td><td class="m">−97</td></tr>
+      </table>
+      <p class="body" style="font-size:19px; margin-top:16px;">A comment saves only <b>0.44 s</b> on average, so talking during mistakes loses time once an interruption costs ≥ 1 s, for every version. In seconds, the gate is no better than random silencing.</p>
+    </div>
+  </div>
+  <p class="src">Saving = 0.28 × time left in the mistake when the model first speaks; one interruption per mistake spoken on; same for both kinds (generous to talking); rework not counted · gate has fewer unneeded interruptions than random silencing in 38 / 38 runs · src/41_gate_impact.py</p>
+  <div class="titleblock"><div>Section<b>Impact</b></div><div>Sheet<b>08 / 10</b></div></div>
+  <aside class="notes">Impact, in two currencies. Interruptions: the released model interrupts people who were about to fix the mistake themselves 14 times an hour. Silencing as many mistakes at random cuts that to 9.2; our gate to 5.7, fewer in every one of the 38 runs. In seconds, the honest answer is sobering: each comment saves only 0.44 seconds on average, so once an interruption costs a second or more, talking during mistakes loses time for every version, even with perfect labels. In seconds, our gate is no better than silencing at random, in fact slightly worse. So the time lesson is our first analysis again: say less. The gate's specific value is who gets interrupted: it spares the people who did not need it. Caveat: we count only the rest of the wrong action, not later rework, so savings may be somewhat larger.</aside>
+</section></div>
+
+<div class="frame"><section class="slide" id="sX" data-title="What we built">
+  <div class="tag"><span class="dot"></span><b>What we built</b> · Tools anyone can reuse</div>
+  <h2>An audit, a score and a gate, all open and tested</h2>
+  <div style="display:grid; grid-template-columns: 960px 1fr; gap:40px; margin-top:28px;">
+    <div style="min-width:0;">
+      <img src="{{demo}}" alt="Session replay demo: timeline of one HoloAssist session with mistakes coloured by who fixed them, the instructor's speech and ProAssist's lines, muted lines greyed out" style="width:960px; height:auto; display:block; border:1px solid var(--rule);">
+      <p class="body" style="font-size:19px; margin-top:14px;"><b>Session replay.</b> All 74 test sessions, unfiltered: who fixed each mistake, what the real instructor said, what ProAssist said, and what the gate mutes. ProAssist speaks on <b>82%</b> of the mistakes people fix alone; with the gate, <b>40%</b>.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px; min-width:0;">
+      <div class="panel kv" style="padding:16px 20px;"><p class="label">1 · Audit pipeline</p><p class="body" style="font-size:19px;">Compares synthetic assistant dialogues with real who-fixed-it labels. Finds 3% vs 34%, plus corrections that come too fast to be possible.</p></div>
+      <div class="panel kv" style="padding:16px 20px;"><p class="label">2 · Self-fix-aware score</p><p class="body" style="font-size:19px;">Any assistant’s utterance log → score with a CI. Tested: always or never talking = 0, real instructors = <b>0.67</b>.</p></div>
+      <div class="panel sig kv" style="padding:16px 20px;"><p class="label">3 · Self-fix gate</p><p class="body" style="font-size:19px;">Uses only what’s known when a mistake starts. On unseen sessions: <b>0.05 → 0.35</b> (CI 0.22–0.46), muting 4.5% of lines.</p></div>
+    </div>
+  </div>
+  <p class="src">project/src/30–42 (audit, metric, gate, impact, demo export) · project/tools/sas_score.py, selffix_gate.py, test_sas_score.py · github.com/Mohil-Ahuja/help-wait-or-stay-silent</p>
+  <div class="titleblock"><div>Section<b>What we built</b></div><div>Sheet<b>NN</b></div></div>
+  <aside class="notes">Here is what we built. First, an audit pipeline that compares a synthetic assistant dataset with real labels of who fixed each mistake; it produced the 3% versus 34% result. Second, the score as a tool: give it any assistant's log of when it spoke and it returns the score with a confidence interval. We tested it on known cases: always talking and never talking both score zero, and real instructors score 0.67. Third, the gate as a drop-in component. It uses only what is known when a mistake starts: the action, the object, time into the session and how many mistakes came before. Trained without these sessions and wrapped around ProAssist, it lifts the score from 0.05 to 0.35 while muting under 5% of what the model says. The screenshot is our session replay: every test session, nothing hand-picked. Green mistakes the person fixed alone, orange ones the instructor fixed, dashed boxes where the gate goes quiet.</aside>
+</section></div>
+
+<div class="frame"><section class="slide" id="s9" data-title="What failed and limitations">
+  <div class="tag"><span class="dot"></span><b>Limitations</b> · What failed, and what we can’t claim</div>
+  <h2>Five ideas failed tests we set ourselves. We report all of them.</h2>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:40px; margin-top:30px;">
+    <div style="min-width:0;">
+      <p class="label" style="margin-bottom:10px;">Negative results</p>
+      <table class="t compact">
+        <tr><td>Person history, gaze, pupil</td><td>no gain over the forecast</td><td><span class="verdict no">failed</span></td></tr>
+        <tr><td>“Wait 2 s, then speak”</td><td>won in simulation, lost on real data</td><td><span class="verdict no">failed</span></td></tr>
+        <tr><td>Video of the error</td><td>0.13, bar 0.15</td><td><span class="verdict no">failed</span></td></tr>
+        <tr><td>Models inherit the habit</td><td>models barely detect mistakes</td><td><span class="verdict weak">dropped</span></td></tr>
+        <tr><td>Instructors noticed</td><td>reversed under matching</td><td><span class="verdict weak">dropped</span></td></tr>
+      </table>
+    </div>
+    <div class="kv" style="gap:14px; min-width:0;">
+      <p class="label">Limitations</p>
+      <p class="body" style="font-size:20px;"><b>Borrowed inputs.</b> Efficacy and interruption cost come from other tasks; HoloAssist is observational.</p>
+      <p class="body" style="font-size:20px;"><b>Partly circular label.</b> “Instructor-fixed” means the instructor spoke. The gate is trained on the same kind of label the metric uses.</p>
+      <p class="body" style="font-size:20px;"><b>Scope.</b> One synthetic dataset, one model family; 13 IMPACT people; no measure of trust or annoyance; gate tested with annotated, not recognised, actions.</p>
+    </div>
+  </div>
+  <p class="src">src/18, 25 (forecast) · 23, 26, 28 (waiting) · 29 (video) · 36 (inheritance) · 39 (matched placebo) — all in the public repo</p>
+  <div class="titleblock"><div>Section<b>Limitations</b></div><div>Sheet<b>09 / 10</b></div></div>
+  <aside class="notes">We want to be clear about what did not work. Five ideas failed tests we wrote down in advance: adding the person's history, gaze or pupil to the forecast; waiting two seconds before speaking, which won in simulation and lost on real instructor data; watching the error on video; the claim that ProAssist's models inherited the habit; and the claim that instructors noticed the mistakes they left alone. Limitations: efficacy and interruption costs are borrowed from other tasks; the instructor-fixed label is partly circular and the gate learns from the same kind of label the metric uses; and we audited one synthetic dataset, with no measure of trust or annoyance.</aside>
+</section></div>
+
+<div class="frame"><section class="slide" id="s10" data-title="Conclusion">
+  <div class="tag"><span class="dot"></span><b>Conclusion</b> · What to take away</div>
+  <h2>A good assistant mostly stays silent. Today’s are taught to speak anyway.</h2>
+  <div class="grid" style="grid-template-columns: 1fr 1fr 1fr; margin-top:40px;">
+    <div class="panel kv"><p class="label">1 · Help rarely pays</p><p class="num" style="font-size:72px;">18% · 28%</p><p class="body" style="font-size:20px;">Little to save, help is partial, interruptions cost 0.46–5.6 s: talk mainly to novices facing something new.</p></div>
+    <div class="panel kv" style="border-color:var(--err);"><p class="label err">2 · Taught the opposite</p><p class="num" style="font-size:72px;">3% · 34%</p><p class="body" style="font-size:20px;">Instructors vs training data on mistakes people fix alone, and the benchmark can’t tell (0.544 vs 0.546).</p></div>
+    <div class="panel sig kv"><p class="label">3 · A metric and a fix</p><p class="num" style="font-size:72px;">0.01 → 0.28</p><p class="body" style="font-size:20px;">Our score sees silence; a cheap gate lifts every run and cuts unneeded interruptions 14 → 5.7 per hour.</p></div>
+  </div>
+  <div class="panel kv" style="margin-top:28px;"><p class="label">For people who build assistants</p><p class="body" style="font-size:21px;"><b>Data:</b> generate corrections only for mistakes that need them, at times a real assistant could know. <b>Benchmarks:</b> report the self-fix-aware score next to F1. <b>Deployment:</b> default to silence; speak to novices on something new.</p></div>
+  <p class="src">Code and tables: github.com/Mohil-Ahuja/help-wait-or-stay-silent</p>
+  <div class="titleblock"><div>Team<b>Jatin Sharma · Mohil Ahuja · Vaibhav Dabas</b></div><div>Sheet<b>10 / 10</b></div></div>
+  <aside class="notes">Three takeaways. One: help rarely pays. There is little to save, help removes only a quarter, and interruptions cost real time, so a good assistant talks mainly to novices facing something new. Two: today's assistants are taught the opposite. Their training data corrects mistakes people fix alone as often as real problems, and the benchmark cannot tell. Three: we built a score that can see this, and a cheap gate that makes every released model more selective and cuts unneeded interruptions by more than half. For builders: generate corrections only where they are needed, report our score next to F1, and default to silence. Thank you, happy to take questions.</aside>
+</section></div>

@@ -1,0 +1,82 @@
+
+</div>
+
+<div id="notes" hidden><p class="label">Speaker notes</p><p id="notesText"></p></div>
+<nav id="bar" aria-label="Presentation controls">
+  <button id="prev" type="button" aria-label="Previous slide">← Prev</button>
+  <span id="count">01 / 10</span>
+  <button id="next" type="button" aria-label="Next slide">Next →</button>
+  <div id="prog"><i></i></div>
+  <span id="hint">← → keys · N notes</span>
+  <button id="notesBtn" type="button" aria-pressed="false">Notes</button>
+</nav>
+
+<script>
+(function () {
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
+  var slides = frames.map(function (f) { return f.querySelector('.slide'); });
+  var N = frames.length, cur = 0, stacked = false, notesOn = false;
+  var notesBox = document.getElementById('notes'), notesText = document.getElementById('notesText');
+
+  // phone view: notes appear under each sheet
+  slides.forEach(function (s, i) {
+    var a = s.querySelector('aside.notes');
+    var d = document.createElement('div'); d.className = 'notesflow'; d.textContent = a ? a.textContent : '';
+    frames[i].insertAdjacentElement('afterend', d);
+  });
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function layout() {
+    stacked = window.innerWidth < 760;
+    document.body.classList.toggle('stacked', stacked);
+    var stage = document.getElementById('stage');
+    var cs = getComputedStyle(stage);
+    var w = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var h = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var s = stacked ? w / 1600 : Math.min(w / 1600, h / 900);
+    frames.forEach(function (f, i) {
+      f.style.width = (1600 * s) + 'px'; f.style.height = (900 * s) + 'px';
+      slides[i].style.transform = 'scale(' + s + ')';
+    });
+  }
+  function show(i) {
+    cur = Math.max(0, Math.min(N - 1, i));
+    frames.forEach(function (f, k) { f.classList.toggle('on', k === cur); });
+    document.getElementById('count').textContent = pad(cur + 1) + ' / ' + N;
+    document.querySelector('#prog i').style.width = ((cur + 1) / N * 100) + '%';
+    var a = slides[cur].querySelector('aside.notes');
+    notesText.textContent = a ? a.textContent : '';
+    try { history.replaceState(null, '', '#s' + (cur + 1)); } catch (e) {}
+  }
+  function toggleNotes() {
+    notesOn = !notesOn;
+    notesBox.hidden = !notesOn || stacked;
+    document.body.classList.toggle('shownotes', notesOn);
+    document.getElementById('notesBtn').setAttribute('aria-pressed', String(notesOn));
+  }
+  document.getElementById('prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(cur + 1); });
+  document.getElementById('notesBtn').addEventListener('click', toggleNotes);
+  document.addEventListener('keydown', function (e) {
+    if (stacked || e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); show(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); show(cur - 1); }
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(N - 1);
+    else if (k === 'n' || k === 'N') toggleNotes();
+  });
+  var tx = null;
+  document.getElementById('stage').addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  document.getElementById('stage').addEventListener('touchend', function (e) {
+    if (stacked || tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  window.addEventListener('resize', function () { layout(); notesBox.hidden = !notesOn || stacked; });
+  window.addEventListener('hashchange', function () { var m = /^#s(\d+)$/.exec(location.hash); if (m) show(+m[1] - 1); });
+  layout();
+  var m = /^#s(\d+)$/.exec(location.hash);
+  show(m ? +m[1] - 1 : 0);
+})();
+</script>
