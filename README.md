@@ -62,7 +62,7 @@ src/         numbered pipeline (run in order from this folder); config.py holds 
   29         video perception test
   30–44      ProAssist audit, released models, learnability, critique tests, silence gate, matched placebo, self-fix-aware score, impact in seconds, demo export, history test, video self-fix test (44, needs hpc/holo_feats.py)
 tools/       reusable: sas_score.py (score any assistant), selffix_gate.py (the gate), tests — see tools/README.md
-presentation/  endterm deck source (build.py) and the session-replay demo page
+presentation/  final endterm deck (presentation/final: build.py builds index.html from results/tables; verify.py checks every number on it), older endterm source, session-replay demo
 hpc/         Slurm jobs: IMPACT video fine-tune; HoloAssist frozen video features (holo_feats.py)
 results/     tables (csv) and figures behind every number
 prototype/   browser replay interface and the study instrument (the study was never run)
