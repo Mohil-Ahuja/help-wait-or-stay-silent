@@ -32,6 +32,7 @@ from config import TABLES
 ROOT = Path(__file__).resolve().parents[1]
 F = np.load(sys.argv[1])
 M = pd.read_csv(ROOT / "hpc" / "holo_mistakes.csv").set_index("rid").sort_index()
+M = M[M.kind.isin(["self", "instructor"])]          # the csv also holds sampled correct actions (used by 45)
 M["y"] = (M.kind == "self").astype(int)
 M["t_in"] = np.log1p(M.start); M["k_prev"] = M.groupby("video").cumcount()
 psr = np.full(len(M), 0.5); nd = np.zeros(len(M)); last = np.full(len(M), 0.5)
@@ -43,7 +44,8 @@ for _, g in M.reset_index().groupby("video"):
         if len(done): last[ix[j]] = yy[done[-1]]
 M["prev_self"], M["n_done"], M["last_self"] = psr, np.log1p(nd), last
 
-order = np.argsort(F["rid"]); rid = F["rid"][order]; ok = F["ok"][order]
+order = np.argsort(F["rid"]); order = order[np.isin(F["rid"][order], M.index.values)]
+rid = F["rid"][order]; ok = F["ok"][order]
 clip = F["clip"][order].astype(np.float32)
 V = {"pre": np.hstack([clip[:, :16].mean(1), clip[:, 12:16].mean(1) - clip[:, :4].mean(1), F["mvit_pre"][order]]),
      "d1": np.hstack([clip[:, 16:].mean(1), clip[:, 16:].mean(1) - clip[:, 12:16].mean(1), F["mvit_d1"][order]])}

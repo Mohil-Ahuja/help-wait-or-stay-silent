@@ -1,0 +1,14 @@
+stage,metric,value,lo,hi
+A detection,"AUROC (mistake vs correct, unseen sessions)",0.5768493365496838,0.5664731199264418,0.5869804549677025
+A detection,"precision at recall 0.5, real 5.6% mistake rate",0.06956601395511976,,
+A detection,false alarms per true mistake at recall 0.5,13.374835399440109,,
+B recognition,"verb top-1 accuracy (33 classes, unseen sessions)",0.26748123067863977,0.25826828125461176,0.2770215694261496
+B recognition,verb majority-class baseline,0.1391137936110702,0.13105311926714422,0.14784536427620731
+B recognition,verb top-1 accuracy on mistakes only,0.29436784980932823,,
+B recognition,"noun top-1 accuracy (87 classes, unseen sessions)",0.4442808773737671,0.43342887859163165,0.45538957779589373
+B recognition,noun majority-class baseline,0.11070219343441778,0.09705741783728962,0.1244868944894106
+B recognition,noun top-1 accuracy on mistakes only,0.4474919331182165,,
+C gate,self-fix AUROC with annotated labels (unseen sessions),0.8530998113572457,,
+C gate,"self-fix AUROC with annotated labels, no drop",0.7681679619279556,,
+C gate,self-fix AUROC with recognised labels (unseen sessions),0.7521352770188223,,
+C gate,"self-fix AUROC with recognised labels, no drop",0.6996948113005491,,

@@ -24,10 +24,12 @@ spec = importlib.util.spec_from_file_location("gate", HERE / "37_silence_gate.py
 G = importlib.util.module_from_spec(spec); sys.argv = sys.argv[:1] + ["0"]; spec.loader.exec_module(G)
 from config import TABLES, FIGURES
 
-POST, NDRAW, NBOOT = 3.0, 50, 1000
 import os
+POST, NDRAW, NBOOT = float(os.environ.get("POST", "3")), 50, 1000   # POST: seconds after a mistake's end (metric AND gate)
+TAU = float(os.environ.get("TAU", "0.5"))                           # gate threshold on P(fixes alone)
+G.POST = POST
 NODROP = os.environ.get("NODROP") == "1"   # sensitivity: drop 'drop' mistakes everywhere, refit the predictor
-SUF = ("_causal" + G.CAUSAL if G.CAUSAL else "") + ("_nodrop" if NODROP else "")
+SUF = ("_post%g" % POST if POST != 3 else "") + ("_tau%g" % TAU if TAU != 0.5 else "") + ("_causal" + G.CAUSAL if G.CAUSAL else "") + ("_nodrop" if NODROP else "")
 if NODROP:
     G.M = G.M[G.M.verb != "drop"].reset_index(drop=True)
     G.M["p_session"] = G.oof(G.M.video); G.M["p_task"] = G.oof(G.M.task); G.M["p_oracle"] = G.M.y.astype(float)
@@ -45,6 +47,14 @@ if NOISE > 0:
     from sklearn.metrics import roc_auc_score
     print("noise %.1f predictor AUROC: session %.3f, task %.3f" % (NOISE, roc_auc_score(G.M.y, G.M.p_session), roc_auc_score(G.M.y, G.M.p_task)))
     SUF += "_noise%02d" % round(NOISE * 100)
+PEXT = os.environ.get("PEXT")   # external gate probabilities (rid,p_session), e.g. the gate on video-recognised labels (45)
+if PEXT:
+    assert G.CAUSAL, "PEXT needs CAUSAL=1 so that G.M rows are indexed by rid"
+    ext = pd.read_csv(PEXT).set_index("rid").p_session
+    G.M["p_session"] = ext.reindex(G.M.index).fillna(0.0).values
+    G.W = {v: g for v, g in G.M.groupby("video")}
+    SUF += "_" + Path(PEXT).stem
+    print("external gate probabilities from", PEXT, "(only the 'session' condition uses them)")
 M = G.M.reset_index(drop=True)
 MW = {v: g for v, g in M.groupby("video")}
 
@@ -98,8 +108,8 @@ for arg in G.list_runs():
     base_f1 = G.evaluate(recs, lambda r: np.zeros(len(r["gen"]), bool), speak=False)["f1"]
     conds = {"none": (table(none), base_f1, 0)}
     for name, pcol in (("session", "p_session"), ("task", "p_task"), ("oracle", "p_oracle")):
-        drop = np.concatenate([G.gated_mask(r["v"], r["gen"], pcol, 0.5) for r in recs]) if tot else none
-        f1 = G.evaluate(recs, lambda r: G.gated_mask(r["v"], r["gen"], pcol, 0.5), speak=False)["f1"]
+        drop = np.concatenate([G.gated_mask(r["v"], r["gen"], pcol, TAU) for r in recs]) if tot else none
+        f1 = G.evaluate(recs, lambda r: G.gated_mask(r["v"], r["gen"], pcol, TAU), speak=False)["f1"]
         conds[name] = (table(drop), f1, int(drop.sum()))
     # random removal matched to the session gate's count
     k = conds["session"][2]; rtabs = []

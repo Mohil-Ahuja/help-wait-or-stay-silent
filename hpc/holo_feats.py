@@ -12,7 +12,8 @@ Usage: python holo_feats.py <video_root> <mistakes.csv> <out.npz> [workers]"""
 import sys, time
 from pathlib import Path
 import numpy as np, pandas as pd, torch
-import av
+import av, glob, os
+torch.multiprocessing.set_sharing_strategy('file_system')   # job 18158 died: 'Too many open files'
 import open_clip
 from torchvision.models.video import mvit_v2_s, MViT_V2_S_Weights
 
@@ -71,6 +72,11 @@ class Vids(torch.utils.data.Dataset):
 
 def main():
     df = pd.read_csv(CSV)
+    parts = sorted(glob.glob(OUT + ".part*.npz"))                   # resume: skip videos already in checkpoints
+    done = set(np.concatenate([np.load(f)["video"] for f in parts])) if parts else set()
+    df = df[~df.video.isin(done)]
+    rid2v = dict(zip(df.rid.astype(int), df.video))
+    print("resume:", len(parts), "parts,", len(done), "videos done,", df.video.nunique(), "to go", flush=True)
     dev = "cuda" if torch.cuda.is_available() else "cpu"; half = dev == "cuda"
     print("device", dev, "threads", torch.get_num_threads(), flush=True)
     clip, _, _ = open_clip.create_model_and_transforms("ViT-B-16", pretrained="laion2b_s34b_b88k")
@@ -81,7 +87,15 @@ def main():
     mv = mvit_v2_s(weights=MViT_V2_S_Weights.KINETICS400_V1); mv.head = torch.nn.Identity(); mv = mv.to(dev).eval()
     km = torch.tensor([0.45, 0.45, 0.45], device=dev).view(1, 3, 1, 1, 1); ks = torch.tensor([0.225] * 3, device=dev).view(1, 3, 1, 1, 1)
     dl = torch.utils.data.DataLoader(Vids(df), batch_size=None, num_workers=WORKERS, prefetch_factor=2)
-    R, C, MP, MD, OK, DUR = [], [], [], [], [], []
+    R, C, MP, MD, OK, DUR, V = [], [], [], [], [], [], []
+
+    def flush():
+        if R:
+            np.savez(OUT + ".part%04d.npz" % len(glob.glob(OUT + ".part*.npz")), rid=np.concatenate(R), clip=np.concatenate(C),
+                     mvit_pre=np.concatenate(MP), mvit_d1=np.concatenate(MD), ok=np.concatenate(OK), dur_video=np.concatenate(DUR),
+                     video=np.array(V))
+            for L in (R, C, MP, MD, OK, DUR, V):
+                L.clear()
     t0 = time.time()
     with torch.no_grad():
         for i, (rid, fr, ok, dur) in enumerate(dl):
@@ -98,11 +112,13 @@ def main():
                 mp = torch.cat([mv(b) for b in xv[:, :, :16].split(16)])
                 md = torch.cat([mv(b) for b in xv[:, :, 8:24].split(16)])
             R.append(rid); C.append(emb.half().cpu().numpy()); MP.append(mp.float().cpu().numpy()); MD.append(md.float().cpu().numpy())
-            OK.append(ok); DUR.append(np.full(n, dur))
+            OK.append(ok); DUR.append(np.full(n, dur)); V.append(rid2v[int(rid[0])])
             if i % 50 == 0:
-                print(f"{i} videos, {sum(len(r) for r in R)} mistakes, {time.time()-t0:.0f}s", flush=True)
-    np.savez(OUT, rid=np.concatenate(R), clip=np.concatenate(C), mvit_pre=np.concatenate(MP), mvit_d1=np.concatenate(MD),
-             ok=np.concatenate(OK), dur_video=np.concatenate(DUR))
+                print(f"{i} videos, {time.time()-t0:.0f}s", flush=True)
+                flush()
+    flush()
+    P = [np.load(f) for f in sorted(glob.glob(OUT + ".part*.npz"))]
+    np.savez(OUT, **{k: np.concatenate([p[k] for p in P]) for k in ("rid", "clip", "mvit_pre", "mvit_d1", "ok", "dur_video")})
     print("saved", OUT, flush=True)
 
 

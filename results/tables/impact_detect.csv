@@ -1,0 +1,20 @@
+dataset,model,subset,n,auroc,lo,hi
+IMPACT,V video,all,2136,0.5345069891568125,0.5179470040381192,0.5634970035867617
+IMPACT,"C context, annotated actions",all,2136,0.693243347501017,0.6555633303680689,0.7554465325704286
+IMPACT,CV both,all,2136,0.6899004404606601,0.6483085062258542,0.7558514203460401
+IMPACT,DIFF C - V,all,2136,0.15873635834420452,0.130683396194059,0.20322546273431205
+IMPACT,DIFF CV - C,all,2136,-0.0033429070403568906,-0.019190186240576706,0.01387565538190843
+IMPACT,V video,temporal errors vs all correct,514,0.5239201241638614,,
+IMPACT,"C context, annotated actions",temporal errors vs all correct,514,0.5785241696906105,,
+IMPACT,CV both,temporal errors vs all correct,514,0.5890023171424824,,
+IMPACT,V video,spatial errors vs all correct,300,0.5470568039950062,,
+IMPACT,"C context, annotated actions",spatial errors vs all correct,300,0.8860767790262173,,
+IMPACT,CV both,spatial errors vs all correct,300,0.8794538077403246,,
+IMPACT,V video,procedural errors vs all correct,111,0.5461838242737119,,
+IMPACT,"C context, annotated actions",procedural errors vs all correct,111,0.6477291898640213,,
+IMPACT,CV both,procedural errors vs all correct,111,0.6112207713331308,,
+IMPACT,V video,handling errors vs all correct,101,0.563091000111247,,
+IMPACT,"C context, annotated actions",handling errors vs all correct,101,0.8202710720510255,,
+IMPACT,CV both,handling errors vs all correct,101,0.7854229243149035,,
+HoloAssist,D2 as in 47 (with rel_pos),all,13586,0.765759892289011,0.7556532151340137,0.7753972913658966
+HoloAssist,D2 without rel_pos,all,13586,0.7596133375219399,0.7490462214848794,0.7694107434631032
