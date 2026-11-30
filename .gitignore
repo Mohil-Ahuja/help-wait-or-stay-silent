@@ -23,3 +23,6 @@ hpc/episodes.csv
 prototype/scenarios/
 *.zip
 *.parquet
+
+# Video feature arrays (hundreds of MB; rebuilt by hpc/holo_feats.py)
+results/*.npz
