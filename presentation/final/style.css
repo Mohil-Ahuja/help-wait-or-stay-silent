@@ -299,3 +299,9 @@ ul.ticks li > b{margin-right:0}
 .score span::before{flex:none}
 .fig.stack{justify-content:center;gap:18px}
 .fig.stack > svg{flex:0 1 auto;height:auto;max-height:100%}
+/* v4: five dataset cards */
+.ds.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.ds.five .card{padding:24px 20px}
+.ds.five .n{font-size:54px;margin-bottom:12px}
+.ds.five span{font-size:16px}
+.ds.five p{font-size:16px}

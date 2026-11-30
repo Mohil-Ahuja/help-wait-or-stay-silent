@@ -18,6 +18,14 @@ dtrain = pd.read_csv(T / "data_fix_training.csv").set_index("fix")
 det = pd.read_csv(T / "detect_summary.csv").set_index("model")
 imp = pd.read_csv(T / "impact_detect.csv")
 gi = pd.read_csv(T / "gate_impact_causal1.csv")
+tc = pd.read_csv(T / "tradeoff_curve.csv").groupby(["cond", "tau"], dropna=False)[["help", "intrude"]].mean().reset_index()
+e2e = pd.read_csv(T / "end_to_end.csv")
+ego = pd.read_csv(T / "egoper_detect.csv").query("subset=='all'").set_index("model").auroc
+_q = e2e[(e2e.detector == "deployable: recognised action") & (e2e.recall == 0.5)].set_index("gate")
+E2E_UN, E2E_NEED = _q.loc["gate tau 0.5", "unneeded_total_per_h"], _q.loc["gate tau 0.5", "needed_help_per_h"]
+E2E_CUT = 100 * (1 - E2E_UN / _q.loc["no gate", "unneeded_total_per_h"])
+E2E_PERF = 100 * e2e[(e2e.detector == "perfect detector") & (e2e.gate == "gate tau 0.5")].precision.iloc[0]
+vsf = pd.read_csv(T / "video_selffix.csv").query("split=='unseen tasks'").set_index("model").auroc_fold_mean
 EFF = 0.28                                                   # HoloAssist help efficacy (27_holoassist_efficacy.py)
 
 
@@ -163,6 +171,42 @@ def chart_robust():
     return "".join(o)
 
 
+def chart_tradeoff():
+    W, H = 880, 600; L, R, Tp, B = 110, 850, 30, 520
+    sx = lambda v: L + v / 0.65 * (R - L); sy = lambda v: B - v / 0.65 * (B - Tp)
+    o = [f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="Help versus intrusion across gate thresholds">']
+    for g in (0.2, 0.4, 0.6):
+        o.append(f'<line class="grid" x1="{L}" x2="{R}" y1="{sy(g):.1f}" y2="{sy(g):.1f}"/>')
+        o.append(f'<text class="tl" x="{L - 26}" y="{sy(g) + 6:.1f}" text-anchor="end">{g:.1f}</text>')
+    o.append(f'<line class="ref" x1="{sx(0):.1f}" y1="{sy(0):.1f}" x2="{sx(0.65):.1f}" y2="{sy(0.65):.1f}"/>'
+             f'<text class="refl" x="{sx(0.30):.1f}" y="{sy(0.27):.1f}" transform="rotate(-35 {sx(0.30):.1f} {sy(0.27):.1f})">no selectivity = random muting</text>')
+    for cond, k in (("gate video-recognised labels", "ours2"), ("gate annotated labels", "ours")):
+        m = tc[tc.cond == cond].sort_values("tau")
+        pts = " ".join(f"{sx(a):.1f},{sy(b):.1f}" for a, b in zip(m.intrude, m.help))
+        o.append(f'<polyline class="slope {k}" points="{pts}"/>')
+        for _, q in m.iterrows():
+            o.append(f'<circle class="dot {k}" cx="{sx(q.intrude):.1f}" cy="{sy(q.help):.1f}" r="{7 if q.tau == 0.5 else 4}"/>')
+    g5 = tc[(tc.cond == "gate annotated labels") & (tc.tau == 0.5)].iloc[0]
+    gv = tc[(tc.cond == "gate video-recognised labels") & (tc.tau == 0.5)].iloc[0]
+    kx, ky = sx(0.36), sy(0.17)
+    o.append(f'<line class="slope ours" x1="{kx}" x2="{kx + 34}" y1="{ky - 6:.1f}" y2="{ky - 6:.1f}"/>'
+             f'<text class="vl" x="{kx + 46}" y="{ky:.1f}">our gate · {g5.help:.2f} / {g5.intrude:.2f}</text>'
+             f'<line class="slope ours2" x1="{kx}" x2="{kx + 34}" y1="{ky + 30:.1f}" y2="{ky + 30:.1f}"/>'
+             f'<text class="vl sm" x="{kx + 46}" y="{ky + 36:.1f}">from video · {gv.help:.2f} / {gv.intrude:.2f}</text>'
+             f'<text class="rown" x="{kx}" y="{ky + 70:.1f}">help / intrude at threshold 0.5</text>')
+    rel = tc[tc.cond == "released"].iloc[0]; orc = tc[tc.cond == "oracle"].iloc[0]
+    o.append(f'<circle class="dot model" cx="{sx(rel.intrude):.1f}" cy="{sy(rel.help):.1f}" r="11"/>'
+             f'<text class="vl" x="{sx(rel.intrude) - 10:.1f}" y="{sy(rel.help) - 22:.1f}" text-anchor="end">ProAssist · {rel.help:.2f} / {rel.intrude:.2f}</text>')
+    o.append(f'<circle class="dot self" cx="{sx(orc.intrude):.1f}" cy="{sy(orc.help):.1f}" r="11"/>'
+             f'<text class="vl" x="{sx(orc.intrude) + 20:.1f}" y="{sy(orc.help) - 18:.1f}">true labels · {orc.help:.2f} / {orc.intrude:.2f}</text>')
+    o.append(ax_x(L, R, B, [0, 0.2, 0.4, 0.6], sx, fmt=lambda v: f"{v:.1f}"))
+    o.append(f'<text class="cap" x="{L}" y="{B + 58}">x: speaks when the person fixes it alone (intrude)</text>'
+             f'<text class="cap" x="{L - 70}" y="{Tp - 8}">y: speaks when the instructor had to fix it (help)</text>'
+             f'<text class="cap" x="{L}" y="{H - 4}">Each dot = one gate threshold, 0.1 to 0.9 (big dot 0.5) · mean of 38 runs</text>')
+    o.append("</svg>")
+    return "".join(o)
+
+
 def chart_detect():
     hv = lambda k: det.loc[k, "auroc"]
     ip = imp.query("dataset=='IMPACT' and subset=='all'").set_index("model").auroc
@@ -172,8 +216,10 @@ def chart_detect():
                                                               ("Procedure, actions recognised from video", hv("D3 context, video-recognised actions"), "mix"),
                                                               ("Procedure, known actions · no video", ha["D2 without rel_pos"], "ours")]),
               ("IMPACT · industrial assembly · 2,136 actions", [("Video, one snapshot", ip["V video"], "model"),
-                                                               ("Procedure, known actions · no video", ip["C context, annotated actions"], "ours")])]
-    W, H = 900, 520; L, R = 400, 860; sx = lambda v: L + (v - 0.5) / 0.3 * (R - L)
+                                                               ("Procedure, known actions · no video", ip["C context, annotated actions"], "ours")]),
+              ("EgoPER · cooking · 981 steps", [("Video, one snapshot", max(ego["V1 video I3D"], ego["V2 video TimeSformer"]), "model"),
+                                                ("Procedure, known steps · no video", ego["C context, annotated steps"], "ours")])]
+    W, H = 900, 640; L, R = 400, 860; sx = lambda v: L + (v - 0.5) / 0.4 * (R - L)
     o = [f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="Mistake detection AUROC, video vs procedure">']
     y = 30
     for gname, rows in groups:
@@ -183,9 +229,9 @@ def chart_detect():
             o.append(f'<rect class="bar {k} grow" x="{L}" y="{y + 9}" width="{sx(v) - L:.1f}" height="26" rx="4" style="--d:{i * 100}ms"/>')
             o.append(f'<text class="vl" x="{sx(v) + 10:.1f}" y="{y + 29}">{v:.2f}</text>')
             y += 50
-        y += 30
-    o.append(ax_x(L, R, H - 60, [0.5, 0.6, 0.7, 0.8], sx, fmt=lambda v: f"{v:.1f}"))
-    o.append(f'<text class="cap" x="{L}" y="{H - 6}">AUROC, mistake vs a matched correct action · 0.5 = chance · unseen sessions / people</text>')
+        y += 26
+    o.append(ax_x(L, R, H - 60, [0.5, 0.6, 0.7, 0.8, 0.9], sx, fmt=lambda v: f"{v:.1f}"))
+    o.append(f'<text class="cap" x="{L}" y="{H - 6}">AUROC, mistake vs matched correct action · 0.5 = chance</text>')
     o.append("</svg>")
     return "".join(o)
 
@@ -311,31 +357,32 @@ slide("03 · Our journey", f"""
 <div class="body rows-1a">
   <div class="fig">{journey()}</div>
   <div class="stats">
-    <div><b>59</b><span>analysis scripts, all public</span></div>
-    <div><b>4</b><span>public datasets + 38 model runs</span></div>
+    <div><b>63</b><span>analysis scripts, all public</span></div>
+    <div><b>5</b><span>public datasets + 38 model runs</span></div>
     <div><b>140 GB</b><span>of video processed on Plaksha HPC</span></div>
-    <div><b>15</b><span>pass bars set before running: <em class="c-ok">9 passed</em>, <em class="c-x">6 failed</em></span></div>
+    <div><b>19</b><span>pass bars set before running: <em class="c-ok">13 passed</em>, <em class="c-x">6 failed</em></span></div>
   </div>
 </div>
-<p class="foot">IMPACT forecast src/10–16 · ceiling and break-even src/17–27 · real-help test src/28 · audit, metric, gate src/30–43 · video and detection src/44–48</p>
-""", "How we got here. We started by forecasting who would struggle, on the IMPACT assembly dataset. Two results turned us: gaze did not reveal skill, and the 'struggle' label actually meant the worker caught and fixed the error themselves. So we asked whether help is even worth it. Then real-help data from HoloAssist killed our favourite policy, waiting two seconds, and video of the error failed its bar. That pushed the second pivot: what are assistants taught? Fifteen pass bars, written before running; nine passed and six failed, and we report all of them.", "Jatin")
+<p class="foot">IMPACT forecast src/10–16 · ceiling and break-even src/17–27 · real-help test src/28 · audit, metric, gate src/30–43 · video and detection src/44–49 · trade-off, end to end src/50–52</p>
+""", "How we got here. We started by forecasting who would struggle, on the IMPACT assembly dataset. Two results turned us: gaze did not reveal skill, and the 'struggle' label actually meant the worker caught and fixed the error themselves. So we asked whether help is even worth it. Then real-help data from HoloAssist killed our favourite policy, waiting two seconds, and video of the error failed its bar. That pushed the second pivot: what are assistants taught? Nineteen pass bars, written before running; thirteen passed and six failed, and we report all of them.", "Jatin")
 
 slide("04 · Datasets", """
-<h2>Four public datasets, no new participants</h2>
+<h2>Five public datasets, no new participants</h2>
 <div class="body rows-1a">
-  <div class="ds">
+  <div class="ds five">
     <div class="card"><span class="mono k">IMPACT v1.1 · core</span><b class="n">933</b><span>errors · 112 trials · 13 people (4 experts) · 7.7 h · ego + top video, eye tracking, NASA-TLX</span><p>Nobody was helped, so each error’s natural cost is visible.</p></div>
     <div class="card"><span class="mono k">HoloAssist · real help</span><b class="n">7,113</b><span>mistakes with <em class="c-self">who fixed it</em>: 3,061 person alone, 4,052 instructor · 1,758 sessions · 140 GB video</span><p>The only public data that says whether help was needed.</p></div>
     <div class="card"><span class="mono k">ProAssist · audited</span><b class="n">294,125</b><span>LLM-written assistant turns, 17,156 of them corrections, in the 1,289 videos with mistakes (1,630 videos, 121 h in all) · 38 runs of 3 released models</span><p>The system whose habits we test.</p></div>
     <div class="card"><span class="mono k">Assembly101 · replication</span><b class="n">328</b><span>toy-assembly sequences · 48 people · 22 h · mistakes labelled</span><p>Replicates the cost results.</p></div>
+    <div class="card"><span class="mono k">EgoPER · replication</span><b class="n">504</b><span>cooking mistakes in 170 videos · 5 recipes · slip, addition, modification, correction</span><p>Third test of the detection result. Access on request.</p></div>
   </div>
   <div class="cols2">
     <p><b>Preprocessing.</b> Aligned clocks; a mistake’s window = start to end + 3 s; who-fixed labels; 29 procedural features (IMPACT); 4 onset features for the gate (action 47 classes, object 163, time, earlier mistakes); video: 24 frames per action → CLIP + MViT embeddings, PCA inside each fold.</p>
     <p><b>Rigour &amp; ethics.</b> Tested on unseen people, sessions or tasks; confidence intervals resample people or videos. Public, anonymised data under their licences (CC BY-NC-SA, CDLA-Permissive, CC BY-NC); no one recruited; no video frames published.</p>
   </div>
 </div>
-<p class="foot">Wen et al. 2026 (IMPACT) · Wang et al. 2023 (HoloAssist) · Zhang et al. 2025 (ProAssist) · Sener et al. 2022 (Assembly101)</p>
-""", "This is a research-track project on four public datasets. IMPACT is the core: 933 errors where nobody helped, so we see what errors cost naturally. HoloAssist has real instructors and, for 7,113 mistakes, records who fixed each one. ProAssist is what we audit: 294 thousand assistant turns written by a language model, plus 38 runs of its released models. Assembly101 replicates. Every model is tested on people, sessions or tasks it never saw, and intervals resample whole people or videos.", "Jatin")
+<p class="foot">Wen et al. 2026 (IMPACT) · Wang et al. 2023 (HoloAssist) · Zhang et al. 2025 (ProAssist) · Sener et al. 2022 (Assembly101) · Lee et al. 2024 (EgoPER)</p>
+""", "This is a research-track project on five public datasets. IMPACT is the core: 933 errors where nobody helped, so we see what errors cost naturally. HoloAssist has real instructors and, for 7,113 mistakes, records who fixed each one. ProAssist is what we audit: 294 thousand assistant turns written by a language model, plus 38 runs of its released models. Assembly101 and EgoPER replicate. Every model is tested on people, sessions or tasks it never saw, and intervals resample whole people or videos.", "Jatin")
 
 slide("05 · Analysis 1 · When does help pay?", f"""
 <h2>There is little to save, and help removes only a quarter of it</h2>
@@ -388,33 +435,34 @@ slide("08 · Deployability", f"""
 <h2>A gate that holds up outside the lab</h2>
 <div class="body split">
   <div class="col">
-    <p class="lede">At the moment a mistake starts, it predicts whether the person will fix it alone, and mutes the assistant if so.</p>
+    <p class="lede">When a mistake starts, it predicts whether the person will fix it alone, and mutes the assistant if so.</p>
     <ul class="ticks fill">
-      <li><b>Needs only onset information</b>: the action, time in session, earlier mistakes. A first version leaked duration; fixed, score 0.278 → 0.283.</li>
-      <li><b>Runs from video.</b> Actions recognised by CLIP + MViT instead of humans: 0.20, still 38 / 38.</li>
-      <li><b>Cheap and universal.</b> A logistic model, no GPU, wraps any assistant because it only mutes.</li>
-      <li><b>Stable</b> for windows 1–5 s (0.26–0.29) and thresholds 0.3–0.7 (0.23–0.28).</li>
+      <li><b>One dial, honest trade-off.</b> At threshold 0.5 it keeps 88% of needed help and cuts speaking on self-fixes from 59% to 24%. Beats random muting at every setting.</li>
+      <li><b>Needs only onset information</b>: the action, time in session, earlier mistakes. Our first version leaked duration; fixed.</li>
+      <li><b>Runs from video.</b> Actions recognised by CLIP + MViT: score 0.20, still 38 / 38.</li>
+      <li><b>Cheap and universal.</b> A logistic model, no GPU; wraps any assistant because it only mutes.</li>
     </ul>
   </div>
-  <div class="fig">{chart_robust()}</div>
+  <div class="fig">{chart_tradeoff()}</div>
 </div>
-<p class="foot">Out-of-fold by session (unseen tasks: leave-task-out) · video features on Plaksha HPC, 14,174 clips · src/37, 40, 43, 45</p>
-""", "Can it be deployed? The gate uses only what is known when a mistake starts: the action, time, earlier mistakes. We caught our own leak, the mistake's duration, and removed it. With action labels from a video recogniser instead of humans, it keeps a score of 0.20 and still wins in every run. It survives scrambled labels and new task types. The weak spot is new tasks without the easy 'drop' case; adding the person's earlier mistakes fixes it. It is a logistic model and wraps any assistant.", "Mohil")
+<p class="foot">Out-of-fold by session · video features on Plaksha HPC, 14,174 clips · robustness (noise, no ‘drop’, unseen tasks) in backup · src/37, 40, 45, 50</p>
+""", "Can it be deployed? The gate has one dial. Each dot here is one setting; up is helping when help was needed, right is talking over people who would fix it alone. ProAssist sits on the diagonal: no selectivity. Our gate bends toward the top left: at the middle setting it keeps 88 percent of the useful help and cuts talking over self-fixes from 59 to 24 percent. It beats random muting at every setting, needs only what is known at onset, runs from video, and wraps any assistant.", "Mohil")
 
 slide("09 · Analysis 3 · Why don’t assistants notice?", f"""
 <h2>Mistakes are a <em>procedure</em> problem, not a seeing problem</h2>
 <div class="body split">
   <div class="col">
-    <p class="lede">To deploy the gate, something must first notice the mistake. Nobody can: ProAssist 0.60, frozen video 0.58.</p>
-    <p class="take">Knowing <b>which step</b> the person is on, without any video, beats every video model on <b>both</b> datasets (+0.16 to +0.18 AUROC). Video helps by recognising the action, not by seeing the error.</p>
+    <p class="lede">To deploy the gate, something must first notice the mistake. Video barely can: 0.58–0.63.</p>
+    <p class="take">Knowing <b>which step</b> the person is on, with no video, beats every video model on <b>three</b> datasets (+0.16 to +0.22 AUROC).</p>
     <div class="nums">
-      <div><b>≥ 5</b><span>false alarms per real mistake even with perfect procedure knowledge. Bar was ≤ 3: <b>not deployable yet</b>.</span></div>
+      <div><b>{E2E_UN:.0f} / h</b><span>needless interruptions from the full chain (video → detector → gate) for <b>{E2E_NEED:.0f}</b> useful ones. The gate cuts {E2E_CUT:.0f}% of them, but <b>detection is the bottleneck</b>.</span></div>
+      <div><b>{E2E_PERF:.0f}%</b><span>of interruptions would be useful with perfect detection + gate (57% without the gate).</span></div>
     </div>
   </div>
   <div class="fig">{chart_detect()}</div>
 </div>
-<p class="foot">HoloAssist: GroupKFold by session, temporal model on HPC · known-actions value excludes session length (only known at the end) · IMPACT: leave-one-person-out · bootstrap CIs exclude 0 · src/47, 48</p>
-""", "Our third analysis asks why assistants miss mistakes at all, because the gate assumes something noticed the mistake first. Frozen video barely beats chance, and modelling motion over time adds only two points. But knowing which step of the procedure the person is on, with no video at all, reaches 0.76 on HoloAssist and replicates at 0.69 on IMPACT. So the bottleneck is tracking the procedure, not seeing. Honestly, nothing is deployable yet: at least five false alarms per real mistake.", "Vaibhav")
+<p class="foot">Unseen sessions / people / videos · bootstrap CIs exclude 0 · full chain: detector recall 0.5, per hour of HoloAssist work · src/47–49, 51</p>
+""", "Our third analysis asks why assistants miss mistakes at all, because the gate assumes something noticed the mistake first. Video barely beats chance. But knowing which step of the procedure the person is on, with no video at all, wins on all three datasets: HoloAssist, factory assembly and cooking. We then ran the whole chain end to end: the gate still removes a third of needless interruptions, but false alarms on correct actions swamp it. With perfect detection, seventy percent of interruptions would be useful. So detection is the bottleneck.", "Vaibhav")
 
 ur = unneeded_rows
 slide("10 · Impact", f"""
@@ -428,14 +476,16 @@ slide("10 · Impact", f"""
 """, "Impact, at three points. In use: ProAssist interrupts people who were about to fix things themselves 14 times an hour; our gate cuts that to 5.7, below random muting in every run. In seconds it is a wash, so the time lesson is simply to say less. In training data: removing one and a half percent of turns makes the data selective, from zero to 0.32. In the benchmark: if the reference itself stays silent where people fix alone, good silence finally ranks first.", "Vaibhav")
 
 slide("11 · Results vs what we set out to do", """
-<h2>Fifteen tests set before running, and every Check-in 3 promise kept</h2>
+<h2>Nineteen tests set before running, and every Check-in 3 promise kept</h2>
 <div class="body split even">
   <div class="col">
-    <span class="mono k">Pass bars · 9 passed · 6 failed</span>
+    <span class="mono k">Pass bars · 13 passed · 6 failed</span>
     <div class="score">
       <span class="ok">Gate beats random · 38/38</span><span class="ok">History ≠ instructor style</span><span class="ok">Video replaces action labels</span>
       <span class="ok">Video recognises actions</span><span class="ok">Gate on video labels · 38/38</span><span class="ok">Detection above chance</span>
       <span class="ok">Motion helps (+0.02)</span><span class="ok">Procedure beats video</span><span class="ok">Replicates on IMPACT</span>
+      <span class="ok">Replicates on EgoPER</span><span class="ok">Beats random at every threshold</span><span class="ok">Main run, 3 thresholds</span>
+      <span class="ok">Gate works in the full chain</span>
       <span class="x">‘Wait 2 s’ on real help</span><span class="x">Video of the error (0.13 &lt; 0.15)</span><span class="x">Video adds to labels</span>
       <span class="x">First second helps</span><span class="x">Corrections-only benchmark fix</span><span class="x">Deployable detection</span>
     </div>
@@ -447,12 +497,12 @@ slide("11 · Results vs what we set out to do", """
       <tr><td>Self-fix-aware metric</td><td class="ok">done · tool + tests</td></tr>
       <tr><td>Harden the audit (matched placebo)</td><td class="ok">done · one claim withdrawn</td></tr>
       <tr><td>Predict ‘fixes it alone’ from video</td><td class="ok">done · replaces labels, adds nothing</td></tr>
-      <tr><td class="dim">Beyond the plan</td><td class="dim">data fix · benchmark fix · detection on 2 datasets</td></tr>
+      <tr><td class="dim">Beyond the plan</td><td class="dim">data fix · benchmark fix · detection on 3 datasets · full chain</td></tr>
     </table>
   </div>
 </div>
 <p class="foot">Also negative: person history, gaze and pupil add nothing to the forecast · ‘models inherit the habit’ and ‘instructors noticed’ withdrawn after stricter tests</p>
-""", "Against our own plan. We wrote fifteen pass bars before running anything. Nine passed: the gate, the history test, the video pipeline, and the detection findings with their replication. Six failed, including our earlier favourite, waiting two seconds, and a deployable detector. We also withdrew two claims of our own after stricter tests. Everything promised at Check-in 3 is delivered, and we went beyond it with the data fix, the benchmark fix, and detection on two datasets.", "Vaibhav")
+""", "Against our own plan. We wrote nineteen pass bars before running anything. Thirteen passed: the gate, its trade-off curve, the full chain, the history test, the video pipeline, and detection with two replications. Six failed, including our earlier favourite, waiting two seconds, and a deployable detector. We also withdrew two claims of our own after stricter tests. Everything promised at Check-in 3 is delivered, and we went beyond it.", "Vaibhav")
 
 slide("12 · Limitations & future work", """
 <h2>What we can’t claim, and what comes next</h2>
@@ -465,11 +515,11 @@ slide("12 · Limitations & future work", """
   <div class="col"><span class="mono k">Future work</span><ul class="ticks fill">
     <li><b>Retrain</b> a proactive assistant on the fixed, selective data and score it.</li>
     <li><b>Procedure-aware detection:</b> recognise the action, track the step, then decide whether to speak.</li>
-    <li><b>Second who-fixed-it dataset</b> (EgoPER access requested).</li>
+    <li><b>More who-fixed-it data.</b> EgoPER has no helper and only 42 self-corrections.</li>
     <li><b>User study</b> of trust and workload with the gate on and off.</li></ul></div>
 </div>
 <p class="foot">Efficacy from HoloAssist (observational) · interruption costs from desktop and voice-assistant lab studies · instructor-fixed defined by instructor speech</p>
-""", "Limitations. Help efficacy and interruption costs are borrowed from other tasks, and HoloAssist is observational. The instructor-fixed label is partly circular. We audited one synthetic dataset and model family, HoloAssist is the only public data recording who fixed each mistake, and we ran no user study. Next: retrain an assistant on our fixed data, build procedure-aware detection, test a second dataset, where access is requested, and run a user study on trust and workload.", "Vaibhav")
+""", "Limitations. Help efficacy and interruption costs are borrowed from other tasks, and HoloAssist is observational. The instructor-fixed label is partly circular. We audited one synthetic dataset and model family, HoloAssist is the only public data recording who fixed each mistake, and we ran no user study. Next: retrain an assistant on our fixed data, build procedure-aware detection, find more data that records who fixed each mistake, and run a user study on trust and workload.", "Vaibhav")
 
 slide("13 · Conclusion", """
 <h2 class="close">A good assistant mostly stays silent.<br><em>Today’s are taught to speak anyway.</em></h2>
@@ -501,13 +551,14 @@ slide("Backup A · Methods & validation", """
     <li>CIs from <b>cluster bootstrap</b> over people or videos, never single errors.</li>
     <li>PCA, scaling and encoders fit <b>inside each fold</b>.</li>
     <li>Random-muting control removes the <b>same number</b> of utterances, 50 draws.</li>
-    <li>Pooled leave-task-out AUROC is biased low (no-skill ≈ 0.39): our unseen-task numbers are conservative.</li></ul></div>
+    <li>Unseen-task AUROC is the <b>mean over held-out task folds</b>; pooling all folds read 0.01–0.03 higher.</li></ul></div>
   <div class="col"><span class="mono k">Leaks and errors we caught</span><ul class="ticks fill">
     <li>Gate used the mistake’s duration → removed (0.278 → 0.283).</li>
     <li>Instructor score first counted corrections only (0.75) → like-for-like 0.67.</li>
     <li>Detection context used session length → removed (0.766 → 0.760).</li>
     <li>‘Instructors noticed self-fixes’ reversed under matched placebo → withdrawn.</li>
-    <li>‘Wait 2 s’ won in simulation, lost on real help → withdrawn.</li></ul></div>
+    <li>‘Wait 2 s’ won in simulation, lost on real help → withdrawn.</li>
+    <li>Pooled unseen-task AUROC called conservative → it was 0.01–0.03 high; corrected.</li></ul></div>
 </div>
 <p class="foot">Backup · all scripts in src/, numbered in run order</p>""", "Backup for questions on method.", "", "backup")
 slide("Backup B · Impact in seconds", f"""
@@ -532,14 +583,25 @@ rows_e = "".join(f"<tr><td>{s.split(' ')[0]}</td><td class='m'>{int(it[(it.subse
 slide("Backup D · Video results in detail", f"""
 <h2>Video results in detail</h2>
 <div class="body cols2">
-  <div class="col"><span class="mono k">‘Fixes it alone’ from video · unseen tasks, no drop · AUROC</span>
-    <table class="prom num fill"><tr><td>Action labels</td><td class="m">0.633</td></tr><tr><td>Video 2 s before (no labels)</td><td class="m">0.626</td></tr><tr><td>Labels + video</td><td class="m">0.651</td></tr><tr><td>Labels + person history</td><td class="m">0.790</td></tr></table>
+  <div class="col"><span class="mono k">‘Fixes it alone’ from video · unseen tasks, no drop · AUROC, mean over task folds</span>
+    <table class="prom num fill"><tr><td>Action labels</td><td class="m">{vsf["labels"]:.3f}</td></tr><tr><td>Video 2 s before (no labels)</td><td class="m">{vsf["video pre"]:.3f}</td></tr><tr><td>Labels + video</td><td class="m">{vsf["labels + video pre"]:.3f}</td></tr><tr><td>Labels + person history</td><td class="m">{vsf["labels + history"]:.3f}</td></tr></table>
     <p class="cap2">Video replaces labels (pass) but adds nothing (+0.018, CI −0.003–0.040; fail).</p></div>
   <div class="col"><span class="mono k">IMPACT detection by error type · AUROC</span>
     <table class="prom num fill"><tr><th>type</th><th>n</th><th>video</th><th>procedure</th></tr>{rows_e}</table>
     <p class="cap2">Leave-one-person-out, 13 people.</p></div>
 </div>
 <p class="foot">src/44, 48</p>""", "Backup: video detail.", "", "backup")
+slide("Backup E · Gate robustness", f"""
+<h2>The gate under deployment conditions</h2>
+<div class="body split">
+  <div class="col"><ul class="ticks fill">
+    <li><b>Scrambled labels:</b> 20% / 40% of actions wrong → 0.18 / 0.17.</li>
+    <li><b>Without ‘drop’</b> (the easy case): 0.16, beats random in 31 / 38.</li>
+    <li><b>Unseen task types, no ‘drop’:</b> near zero (0.01). Adding the person’s earlier mistakes lifts it to 0.18.</li>
+    <li><b>Stable</b> for windows 1–5 s (0.26–0.29) and thresholds 0.3–0.7 (0.23–0.28).</li></ul></div>
+  <div class="fig">{chart_robust()}</div>
+</div>
+<p class="foot">Self-fix-aware score, mean over 38 runs · src/37, 40, 43</p>""", "Backup: gate robustness.", "", "backup")
 
 # ----------------------------------------------------------------- page
 CSS = (Path(__file__).parent / "style.css").read_text(encoding="utf-8")

@@ -1,0 +1,23 @@
+dataset,model,subset,n,auroc,lo,hi
+EgoPER,V1 video I3D,all,842,0.6264400921658986,0.5877835823099811,0.6609466618956299
+EgoPER,V2 video TimeSformer,all,842,0.6247289238275955,0.5838327005331826,0.6640587266176662
+EgoPER,"C context, annotated steps",all,842,0.7953629032258063,0.7669121755827867,0.8241719888184258
+EgoPER,CV context + best video,all,842,0.7404389175024849,0.7081839716444576,0.7724350149210302
+EgoPER,DIFF C - best video,all,842,0.1689228110599077,0.13055013784147637,0.208052706785813
+EgoPER,DIFF CV - C,all,842,-0.054923985723321356,-0.0789954709532285,-0.03201442639414142
+EgoPER,V1 video I3D,Addition errors vs all correct,34,0.5187427912341407,,
+EgoPER,V2 video TimeSformer,Addition errors vs all correct,34,0.510020184544406,,
+EgoPER,"C context, annotated steps",Addition errors vs all correct,34,0.7946943483275664,,
+EgoPER,CV context + best video,Addition errors vs all correct,34,0.7040080738177624,,
+EgoPER,V1 video I3D,Correction errors vs all correct,42,0.6395891690009338,,
+EgoPER,V2 video TimeSformer,Correction errors vs all correct,42,0.6504435107376284,,
+EgoPER,"C context, annotated steps",Correction errors vs all correct,42,0.9537231559290382,,
+EgoPER,CV context + best video,Correction errors vs all correct,42,0.9262955182072827,,
+EgoPER,V1 video I3D,Modification errors vs all correct,215,0.6352371181030553,,
+EgoPER,V2 video TimeSformer,Modification errors vs all correct,215,0.6472070223438213,,
+EgoPER,"C context, annotated steps",Modification errors vs all correct,215,0.810014819881441,,
+EgoPER,CV context + best video,Modification errors vs all correct,215,0.7496808025535795,,
+EgoPER,V1 video I3D,Slip errors vs all correct,143,0.6349581790758261,,
+EgoPER,V2 video TimeSformer,Slip errors vs all correct,143,0.6106540518305225,,
+EgoPER,"C context, annotated steps",Slip errors vs all correct,143,0.7269813519813519,,
+EgoPER,CV context + best video,Slip errors vs all correct,143,0.6806184012066365,,
